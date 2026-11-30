@@ -279,12 +279,12 @@ footer .foot-logo img{width:100%;height:auto}
 
 <div class="rev-stage" id="revStage" aria-live="polite">
 <div class="rev-body">
-<p class="rev-quote" id="revQuote">"Pesce freschissimo cucinato con grande cura e porzioni generose. Ottimo rapporto qualità-prezzo sul lungomare di Fossacesia."</p>
-<div class="rev-meta"><span class="stars" aria-label="5 stelle su 5">★★★★★</span> <span id="revAuthor">Marco R.</span> <span>• Google</span></div>
+<p class="rev-quote" id="revQuote">“Assolutamente eccezionale: lungo la costa abruzzese si mangia bene un po' ovunque, l'Alicetta però gioca semplicemente in un altro campionato, e si distingue per creatività, originalità, spirito di innovazione, ricerca e lavoro sul gusto.”</p>
+<div class="rev-meta"><span class="stars" aria-label="5 stelle su 5">★★★★★</span> <span id="revAuthor">Michele Stefanile</span> <span>• Google</span></div>
 </div>
 <div class="rev-ctrl">
 <button type="button" id="revPrev" aria-label="Recensione precedente">‹</button>
-<span class="rev-count" id="revCount">1 / 20</span>
+<span class="rev-count" id="revCount">1 / 10</span>
 <button type="button" id="revNext" aria-label="Recensione successiva">›</button>
 </div>
 </div>
@@ -472,28 +472,18 @@ footer .foot-logo img{width:100%;height:auto}
   s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
   bs[0].classList.add('on');restart();
 
-  /* Slider 20 recensioni Google */
+  /* Slider recensioni Google reali */
   var revs=[
-    {a:"Marco R.",q:"Pesce freschissimo cucinato con grande cura e porzioni generose. Ottimo rapporto qualità-prezzo sul lungomare di Fossacesia."},
-    {a:"Elena T.",q:"Accoglienza calorosa e piatti della tradizione abruzzese fatti come si deve. Torneremo sicuramente!"},
-    {a:"Davide P.",q:"Servizio rapido e cordiale anche a pranzo, materie prime eccellenti e ambiente curato."},
-    {a:"Giulia M.",q:"Antipasti di mare straordinari e pane fatto in casa ancora tiepido. Una tappa fissa sulla Costa dei Trabocchi."},
-    {a:"Alessandro C.",q:"Tagliolini al granchio strepitosi, conditi con equilibrio e senza coprire il sapore del pescato."},
-    {a:"Francesca D.",q:"Alice e Christian ti fanno sentire davvero a casa. Atmosfera rilassata, piatti espressi e zero banalità."},
-    {a:"Lorenzo B.",q:"Pausa pranzo di lavoro impeccabile: tempi precisi, formula chiara e qualità da ristorante serale."},
-    {a:"Chiara V.",q:"Alici marinate e frittura asciutta e leggerissima. Si sente subito che il pesce è locale e freschissimo."},
-    {a:"Matteo S.",q:"Ottima selezione di vini abruzzesi, consigliati con competenza e passione. Dolci fatti in casa deliziosi."},
-    {a:"Sara F.",q:"Locale curato a due passi dal mare, ideale sia per una cena romantica che per un pranzo in famiglia."},
-    {a:"Andrea G.",q:"Pane a lievitazione naturale fantastico, difficile smettere di fare la scarpetta con il sugo di pesce."},
-    {a:"Valentina L.",q:"Menù del giorno sempre diverso e legato alla stagione: garanzia di freschezza e rispetto delle materie prime."},
-    {a:"Simone N.",q:"Abbiamo cenato nel dehors sul lungomare: servizio attento, tempi perfetti e conto più che onesto."},
-    {a:"Federica R.",q:"Piatti abbondanti ma raffinati, con quel tocco contemporaneo che li rende memorabili."},
-    {a:"Luca M.",q:"Comodissima anche la formula pranzo con acqua, coperto e caffè inclusi. Ci veniamo spesso con i colleghi."},
-    {a:"Martina P.",q:"Materia prima di altissimo livello e cucina sincera, senza scorciatoie. Consigliatissimo a Fossacesia Marina."},
-    {a:"Roberto A.",q:"Carpaccio e antipasti curatissimi, abbinamenti originali ma sempre equilibrati. Complimenti alla cucina."},
-    {a:"Silvia C.",q:"Staff sorridente e disponibile anche quando il locale è pieno. Uno dei migliori indirizzi della zona."},
-    {a:"Fabio E.",q:"Dall'antipasto al dolce non c'è una nota stonata. Menù digitale chiaro e sempre aggiornato."},
-    {a:"Paola T.",q:"Autentica trattoria di mare moderna: sapori veri d'Abruzzo, accoglienza genuina e vista mare."}
+    {a:"Michele Stefanile",q:"Assolutamente eccezionale: lungo la costa abruzzese si mangia bene un po' ovunque, l'Alicetta però gioca semplicemente in un altro campionato, e si distingue per creatività, originalità, spirito di innovazione, ricerca e lavoro sul gusto. Rigatoro affumicato e Zafferamisù memorabili."},
+    {a:"Alessandra Cappelletti",q:"Il contrasto tra la location moderna e la ricerca accurata della materia prima, a partire dal pesce, è davvero interessante. Menù originale orientato alla semplicità e carta dei vini che valorizza i produttori del territorio. Se torneremo? Sicuramente!"},
+    {a:"Alessandro Toti",q:"Dietro al menu c'è una ricerca importante, sia dal lato della tecnica che delle materie prime. Si percepisce profondamente la lunga esperienza che ha portato ad un risultato di altissimo livello ma comunque alla portata di tutti. Non vedo l'ora di tornare."},
+    {a:"Simona Marrocco",q:"Alicetta trattoria è stata una scoperta gustosissima: cibi ricercati, altissimo livello, abbinamenti perfetti. Alice cuoca superba, Christian e Serena professionali, competenti e gentilissimi. Consiglio di provare questo locale, resterete piacevolmente stupiti!"},
+    {a:"Daniele Trusgnach",q:"Abbiamo scoperto questo posto per caso mentre percorrevamo la Via Verde in bici. Abbiamo mangiato molto bene e apprezzato la gentilezza e l'atmosfera familiare. Il Rigatoro affumicato con le alicette fresche 10 e lode. Complimenti a tutto lo staff!"},
+    {a:"Nic Alt",q:"Siamo stati davvero bene. Propone principalmente pesce con piatti ben fatti e una proposta che si distingue dai soliti menu della zona. Grande attenzione alla materia prima, prezzi più che corretti. Una piacevole scoperta, ci torneremo presto!"},
+    {a:"Robby Tamburini",q:"Posto molto accogliente, personale cordiale e disponibile, tutto ciò che è nel menù è il pescato del giorno. Cozze gratinate particolari e buonissime, polpette di granchio delicatissime, frittura da leccarsi i baffi e Zafferamisù buonissimo!"},
+    {a:"Tito Mattucci",q:"Antipasti buonissimi — cozze gratinate con ventricina e alici — e un primo, i cubetti con vongole, mai provato prima. Usa prodotti del territorio abruzzese e pesce fresco. Personale gentile, sempre attento e disponibile, sicuramente ci tornerò!"},
+    {a:"Hein",q:"Io e mia moglie abbiamo pranzato magnificamente in questo ristorante; i piatti che ci sono stati serviti erano deliziosi e innovativi. Il proprietario è molto cordiale: vivamente consigliato."},
+    {a:"J 8",q:"An excellent experience from start to finish. Welcomed by the owners, very warm and friendly. Traditional egg & cheese balls in tomato sauce, black pig with homemade potato chips, and local wine — all delicious!"}
   ];
   var ri=0,rt,rq=document.getElementById('revQuote'),ra=document.getElementById('revAuthor'),rc=document.getElementById('revCount'),rs=document.getElementById('revStage');
   function showR(n,instant){
@@ -503,7 +493,7 @@ footer .foot-logo img{width:100%;height:auto}
     rs.classList.add('fading');
     setTimeout(apply,180);
   }
-  function startR(){clearInterval(rt);rt=setInterval(function(){showR(ri+1);},4200);}
+  function startR(){clearInterval(rt);rt=setInterval(function(){showR(ri+1);},5200);}
   function stopR(){clearInterval(rt);}
   document.getElementById('revPrev').onclick=function(){showR(ri-1);startR();};
   document.getElementById('revNext').onclick=function(){showR(ri+1);startR();};
