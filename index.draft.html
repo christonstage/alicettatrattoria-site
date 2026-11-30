@@ -73,7 +73,6 @@ a{color:inherit}
 .music-btn.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eqb{from{height:3px}to{height:12px}}
 @media(min-width:860px){.music-btn{bottom:18px;right:18px;padding:8px 14px;font-size:13px}}
-#yt-audio-wrap{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}
 
 .hero-grid{display:grid;gap:24px;padding:10px 0 36px;align-items:center}
 @media(min-width:880px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:16px 0 46px;gap:32px}}
@@ -340,7 +339,7 @@ footer .foot-logo img{width:100%;height:auto}
 <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
 <span id="musicLbl">Musica</span>
 </button>
-<div id="yt-audio-wrap" aria-hidden="true"><div id="yt-audio"></div></div>
+<audio id="bgAudio" src="audio/la-mia-star.mp3" autoplay loop preload="auto" playsinline></audio>
 
 <nav class="bar" aria-label="Azioni rapide">
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Menù</a>
@@ -395,50 +394,45 @@ footer .foot-logo img{width:100%;height:auto}
   rs.addEventListener('touchend',startR,{passive:true});
   showR(0);startR();
 
-  /* Musica di sottofondo: "La mia Star" (0:00 -> 1:13 / 73s) via YouTube IFrame API */
-  var mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),ytPlayer=null,ytReady=false,wantPlay=false,loopT=null,END_SEC=73;
+  /* Musica di sottofondo: "La mia Star" (0:00 -> 1:13) in loop con autoplay + fallback primo tocco/scroll */
+  var bgAudio=document.getElementById('bgAudio'),mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),userPaused=false,unlocked=false;
+  var unlockEvs=['pointerdown','touchstart','click','scroll','keydown'];
   function setUI(on){
     mBtn.classList.toggle('playing',on);
     mBtn.setAttribute('aria-pressed',on?'true':'false');
     mLbl.textContent=on?'Pausa':'Musica';
   }
-  function startLoopCheck(){
-    clearInterval(loopT);
-    loopT=setInterval(function(){
-      if(ytPlayer&&ytReady&&wantPlay&&ytPlayer.getCurrentTime&&ytPlayer.getCurrentTime()>=END_SEC){
-        ytPlayer.seekTo(0,true);
-      }
-    },400);
+  function removeUnlock(){
+    if(unlocked)return;
+    unlocked=true;
+    unlockEvs.forEach(function(ev){window.removeEventListener(ev,onFirstInteract);});
   }
-  window.onYouTubeIframeAPIReady=function(){
-    ytPlayer=new YT.Player('yt-audio',{
-      height:'1',width:'1',videoId:'q3cF6pzIN3c',
-      playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,start:0,end:END_SEC},
-      events:{
-        onReady:function(){
-          ytReady=true;
-          if(wantPlay){ytPlayer.seekTo(0,true);ytPlayer.playVideo();startLoopCheck();}
-        },
-        onStateChange:function(e){
-          if(e.data===YT.PlayerState.ENDED&&wantPlay){ytPlayer.seekTo(0,true);ytPlayer.playVideo();}
-          else if(e.data===YT.PlayerState.PLAYING){setUI(true);startLoopCheck();}
-          else if(e.data===YT.PlayerState.PAUSED){setUI(false);clearInterval(loopT);}
-        }
-      }
-    });
-  };
-  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  function tryPlay(){
+    if(userPaused)return;
+    var p=bgAudio.play();
+    if(p&&p.then){
+      p.then(function(){setUI(true);removeUnlock();}).catch(function(){setUI(false);});
+    }else if(!bgAudio.paused){
+      setUI(true);removeUnlock();
+    }
+  }
+  function onFirstInteract(e){
+    if(e&&e.target&&mBtn.contains(e.target))return;
+    tryPlay();
+  }
+  bgAudio.addEventListener('play',function(){setUI(true);removeUnlock();});
+  bgAudio.addEventListener('pause',function(){setUI(false);});
+  unlockEvs.forEach(function(ev){window.addEventListener(ev,onFirstInteract,{passive:true});});
+  tryPlay();
   mBtn.addEventListener('click',function(){
-    if(!wantPlay){
-      wantPlay=true;setUI(true);
-      if(ytPlayer&&ytReady){
-        var cur=ytPlayer.getCurrentTime?ytPlayer.getCurrentTime():0;
-        if(cur>=END_SEC||cur<0)ytPlayer.seekTo(0,true);
-        ytPlayer.playVideo();startLoopCheck();
-      }
+    if(bgAudio.paused){
+      userPaused=false;
+      bgAudio.play().then(function(){setUI(true);removeUnlock();}).catch(function(){setUI(false);});
     }else{
-      wantPlay=false;setUI(false);clearInterval(loopT);
-      if(ytPlayer&&ytReady)ytPlayer.pauseVideo();
+      userPaused=true;
+      removeUnlock();
+      bgAudio.pause();
+      setUI(false);
     }
   });
 })();
