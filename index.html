@@ -165,19 +165,39 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--fucsia
 .corp .zone span{background:var(--fucsia-d);color:#fff;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:6px}
 .after{margin-top:22px}
 
-/* Form Prenota un Tavolo (pronto anche per integrazione CBB) */
-.book-card{background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--cyan);max-width:780px}
+/* Form Prenota un Tavolo (collegato a CBB Worker + fallback WhatsApp) */
+.book-card{background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--cyan);max-width:780px;transition:transform .2s ease,box-shadow .2s ease}
 @media(min-width:720px){.book-card{padding:30px}}
 .book-grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:600px){.book-grid{grid-template-columns:repeat(2,1fr)}}
 .book-grid .full{grid-column:1/-1}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-family:var(--font-display);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky)}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--font-body);font-size:15px;font-weight:600;outline:none}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--font-body);font-size:15px;font-weight:600;outline:none;transition:border-color .15s,box-shadow .15s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
 .field textarea{resize:vertical;min-height:68px}
 .book-foot{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .book-hint{font-size:13px;color:#cbd5e1}
+.book-hp{position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;width:0}
+.book-ok{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:#0f2922;border:2px solid #34d399;color:#ecfdf5;font-size:14.5px;line-height:1.5}
+.book-ok.show{display:block;animation:popIn .3s ease both}
+.book-ok strong{color:#6ee7b7}
+.book-ok .cta-row{margin-top:12px}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+
+/* Micro-animazioni fluide allo scroll e hover */
+.card,.corp,.rev-stage,.brand-frame,.slider,.about img,.where img{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){
+  .card:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--fucsia)}
+  .corp:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--cyan)}
+  .brand-frame:hover{transform:translateY(-2px);box-shadow:8px 8px 0 var(--coral)}
+}
+.rev-quote,.rev-meta{transition:opacity .28s ease,transform .28s ease}
+.rev-stage.fading .rev-quote,.rev-stage.fading .rev-meta{opacity:0;transform:translateY(4px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.corp,.brand-frame{transition:none}}
 
 /* Dove siamo */
 .where{display:grid;gap:26px}
@@ -334,16 +354,17 @@ footer .foot-logo img{width:100%;height:auto}
 
 <section id="prenota"><div class="wrap">
 <h2>Prenota un Tavolo</h2>
-<p class="lead">Compila i dettagli della tua prenotazione: si aprirà WhatsApp con il messaggio già pronto per ricevere conferma immediata da Alice, Christian e la Ciurma.</p>
+<p class="lead">Compila i dettagli qui sotto: la tua richiesta arriva direttamente nel nostro gestionale di sala per una conferma rapida da Alice, Christian e la Ciurma.</p>
 <form class="book-card" id="bookingForm" novalidate>
+<input class="book-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="book-grid">
 <div class="field">
 <label for="bName">Nome e Cognome *</label>
 <input id="bName" name="name" type="text" placeholder="Es. Marco Rossi" required autocomplete="name">
 </div>
 <div class="field">
-<label for="bPhone">Telefono</label>
-<input id="bPhone" name="phone" type="tel" placeholder="Es. 333 1234567" autocomplete="tel">
+<label for="bPhone">Telefono *</label>
+<input id="bPhone" name="phone" type="tel" placeholder="Es. 333 1234567" required autocomplete="tel">
 </div>
 <div class="field">
 <label for="bDate">Data *</label>
@@ -383,7 +404,7 @@ footer .foot-logo img{width:100%;height:auto}
 <option value="8">8 persone</option>
 <option value="9">9 persone</option>
 <option value="10">10 persone</option>
-<option value="12+">Più di 10 persone</option>
+<option value="12">Più di 10 persone</option>
 </select>
 </div>
 <div class="field">
@@ -400,9 +421,10 @@ footer .foot-logo img{width:100%;height:auto}
 </div>
 </div>
 <div class="book-foot">
-<button type="submit" class="btn"><svg class="f"><use href="#i-wa"/></svg>Invia Prenotazione su WhatsApp</button>
-<span class="book-hint">Conferma rapida su +39 379 396 9666</span>
+<button type="submit" class="btn" id="bookSubmit"><svg class="f"><use href="#i-wa"/></svg>Prenota Ora</button>
+<span class="book-hint" id="bookHint">Prenotazione diretta · Info +39 379 396 9666</span>
 </div>
+<div class="book-ok" id="bookOk" role="status" aria-live="polite"></div>
 </form>
 </div></section>
 
@@ -474,7 +496,13 @@ footer .foot-logo img{width:100%;height:auto}
     {a:"Paola T.",q:"Autentica trattoria di mare moderna: sapori veri d'Abruzzo, accoglienza genuina e vista mare."}
   ];
   var ri=0,rt,rq=document.getElementById('revQuote'),ra=document.getElementById('revAuthor'),rc=document.getElementById('revCount'),rs=document.getElementById('revStage');
-  function showR(n){ri=(n+revs.length)%revs.length;rq.textContent='\u201c'+revs[ri].q+'\u201d';ra.textContent=revs[ri].a;rc.textContent=(ri+1)+' / '+revs.length;}
+  function showR(n,instant){
+    var next=(n+revs.length)%revs.length;
+    function apply(){ri=next;rq.textContent='\u201c'+revs[ri].q+'\u201d';ra.textContent=revs[ri].a;rc.textContent=(ri+1)+' / '+revs.length;rs.classList.remove('fading');}
+    if(instant){apply();return;}
+    rs.classList.add('fading');
+    setTimeout(apply,180);
+  }
   function startR(){clearInterval(rt);rt=setInterval(function(){showR(ri+1);},4200);}
   function stopR(){clearInterval(rt);}
   document.getElementById('revPrev').onclick=function(){showR(ri-1);startR();};
@@ -483,7 +511,17 @@ footer .foot-logo img{width:100%;height:auto}
   rs.addEventListener('mouseleave',startR);
   rs.addEventListener('touchstart',stopR,{passive:true});
   rs.addEventListener('touchend',startR,{passive:true});
-  showR(0);startR();
+  showR(0,true);startR();
+
+  /* Micro-animazioni allo scroll */
+  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=document.querySelectorAll('section h2,.card,.corp,.book-card,.about img,.where img');
+    els.forEach(function(el){el.classList.add('reveal');});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
 
   /* Musica di sottofondo: "La mia Star" (0:01 -> 1:13) in loop con autoplay + fallback primo tocco */
   var bgAudio=document.getElementById('bgAudio'),mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),userPaused=false,unlocked=false;
@@ -527,25 +565,45 @@ footer .foot-logo img{width:100%;height:auto}
     }
   });
 
-  /* Form Prenota un Tavolo -> WhatsApp smart (struttura pronta per futuro POST /api/booking verso CBB Worker) */
-  var bf=document.getElementById('bookingForm'),bd=document.getElementById('bDate');
+  /* Booking diretto CBB Worker (POST /api/booking) + fallback automatico WhatsApp */
+  var BOOKING_ENDPOINT='https://alicetta-ai-proxy.overunitmachine.workers.dev/api/booking';
+  var bf=document.getElementById('bookingForm'),bd=document.getElementById('bDate'),bBtn=document.getElementById('bookSubmit'),bOk=document.getElementById('bookOk');
   if(bd){var now=new Date();var iso=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');bd.value=iso;bd.min=iso;}
   if(bf){
-    bf.addEventListener('submit',function(e){
+    bf.addEventListener('submit',async function(e){
       e.preventDefault();
-      var name=bf.name.value.trim(),phone=bf.phone.value.trim(),date=bf.date.value,time=bf.time.value,covers=bf.covers.value,room=bf.room.value,note=bf.note.value.trim();
-      if(!name||!date){alert('Inserisci almeno il tuo nome e la data desiderata.');return;}
+      if(bf.website&&bf.website.value)return;
+      var name=bf.name.value.trim(),phone=bf.phone.value.trim(),date=bf.date.value,time=bf.time.value,covers=parseInt(bf.covers.value,10)||2,room=bf.room.value,note=bf.note.value.trim();
+      if(!name||!phone||!date){alert('Inserisci nome, telefono e data per prenotare.');return;}
       var dIt=date.split('-').reverse().join('/');
-      var lines=[
-        'Buongiorno Alicetta Trattoria! Vorrei prenotare un tavolo:',
-        '• Nome: '+name,
-        '• Data: '+dIt+' alle '+time,
-        '• Persone: '+covers
-      ];
-      if(phone)lines.push('• Telefono: '+phone);
-      if(room&&room!=='Indifferente')lines.push('• Preferenza: '+room);
-      if(note)lines.push('• Note: '+note);
-      window.open('https://wa.me/393793969666?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+      var waLines=['Buongiorno Alicetta Trattoria! Prenotazione tavolo:','• Nome: '+name,'• Data: '+dIt+' alle '+time,'• Persone: '+covers,'• Telefono: '+phone];
+      if(room&&room!=='Indifferente')waLines.push('• Preferenza: '+room);
+      if(note)waLines.push('• Note: '+note);
+      var waUrl='https://wa.me/393793969666?text='+encodeURIComponent(waLines.join('\n'));
+      var origHtml=bBtn.innerHTML;
+      bBtn.disabled=true;bBtn.textContent='Invio in corso...';bOk.classList.remove('show');
+      try{
+        var ctrl=new AbortController();
+        var to=setTimeout(function(){ctrl.abort();},8000);
+        var resp=await fetch(BOOKING_ENDPOINT,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name:name,phone:phone,date:date,time:time,covers:covers,room:room,note:note}),
+          signal:ctrl.signal
+        });
+        clearTimeout(to);
+        var data=await resp.json().catch(function(){return {};});
+        if(resp.ok&&data&&data.ok){
+          bOk.innerHTML='<strong>Prenotazione ricevuta!</strong> (Rif. '+(data.id||'WEB')+')<br>'+name+' · '+dIt+' ore '+time+' · '+covers+' pers.<br>Ti aspettiamo sul lungomare di Fossacesia Marina.<div class="cta-row"><a class="btn wa" href="'+waUrl+'" target="_blank" rel="noopener">Invia anche su WhatsApp</a></div>';
+          bOk.classList.add('show');
+          bf.reset();
+          if(bd){bd.value=iso;}
+          bBtn.disabled=false;bBtn.innerHTML=origHtml;
+          return;
+        }
+      }catch(err){}
+      bBtn.disabled=false;bBtn.innerHTML=origHtml;
+      window.open(waUrl,'_blank','noopener');
     });
   }
 })();
