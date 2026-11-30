@@ -46,9 +46,9 @@ a{color:inherit}
 /* Top nav bar fucsia + tasto PRENOTA in alto a destra (font Bungee, più grande) */
 .topnav{background:var(--ink);border-bottom:2px solid var(--fucsia);position:sticky;top:0;z-index:30}
 .topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px}
-.nav-links{display:grid;grid-template-columns:repeat(3,auto);align-items:center;gap:4px 10px;flex:1;justify-content:start}
-@media(min-width:860px){.topnav .wrap{padding:8px 18px;gap:18px}.nav-links{display:flex;align-items:center;gap:18px}}
-.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:3px 2px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s,transform .12s}
+.nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:4px 6px;flex:1}
+@media(min-width:860px){.topnav .wrap{padding:8px 18px;gap:18px}.nav-links{display:flex;align-items:center;justify-content:space-between;max-width:720px;gap:18px}}
+.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:3px 2px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s,transform .12s}
 .topnav a:hover,.topnav a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
 .topnav a.nav-menu{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
 .topnav a.nav-menu svg{width:13px;height:13px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
