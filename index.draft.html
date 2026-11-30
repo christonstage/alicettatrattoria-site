@@ -59,8 +59,21 @@ a{color:inherit}
 /* Hero con logo geometrico grande e centrale */
 .hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--fucsia)}
 .hero-brand{padding:24px 0 12px;text-align:center}
-.brand-frame{display:inline-block;background:var(--sky);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--coral);width:min(380px,90vw);padding:8px 6px 4px}
-.brand-frame img{width:100%;height:auto;display:block;object-fit:contain}
+.brand-frame{display:inline-block;background:#5c7f98;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--coral);width:min(380px,90vw);padding:0}
+.brand-frame img{width:100%;height:auto;display:block}
+
+/* Pulsante musica flottante compatto */
+.music-btn{position:fixed;right:12px;bottom:62px;z-index:45;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:2px solid var(--cyan);background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.03em;cursor:pointer;box-shadow:3px 3px 0 var(--fucsia);transition:transform .12s,background .15s}
+.music-btn:hover{transform:translate(-1px,-1px)}
+.music-btn.playing{background:var(--fucsia);border-color:#fff;box-shadow:3px 3px 0 var(--cyan)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;width:12px}
+.eq i{display:block;width:2.5px;background:var(--cyan);border-radius:2px;height:4px}
+.music-btn.playing .eq i{background:#fff;animation:eqb .7s ease-in-out infinite alternate}
+.music-btn.playing .eq i:nth-child(2){animation-delay:.2s}
+.music-btn.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eqb{from{height:3px}to{height:12px}}
+@media(min-width:860px){.music-btn{bottom:18px;right:18px;padding:8px 14px;font-size:13px}}
+#yt-audio-wrap{position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none}
 
 .hero-grid{display:grid;gap:24px;padding:10px 0 36px;align-items:center}
 @media(min-width:880px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:16px 0 46px;gap:32px}}
@@ -194,7 +207,7 @@ footer .foot-logo img{width:100%;height:auto}
 <div class="wrap">
 <div class="hero-brand">
 <a href="#" class="brand-frame" aria-label="Alicetta Trattoria Home">
-<img src="img/logo-geometrico.webp" alt="Logo geometrico Alicetta Trattoria" width="910" height="550" fetchpriority="high">
+<img src="img/logo-geometrico.webp?v=2" alt="Logo geometrico Alicetta Trattoria" width="901" height="553" fetchpriority="high">
 </a>
 </div>
 
@@ -319,9 +332,15 @@ footer .foot-logo img{width:100%;height:auto}
 </main>
 
 <footer><div class="wrap">
-<div class="foot-logo"><img src="img/logo-geometrico.webp" alt="Logo geometrico Alicetta Trattoria" width="910" height="550" loading="lazy"></div>
+<div class="foot-logo" style="background:#5c7f98"><img src="img/logo-geometrico.webp?v=2" alt="Logo geometrico Alicetta Trattoria" width="901" height="553" loading="lazy"></div>
 <p>Alicetta Trattoria — Cadima S.n.c. di Alice Di Mascio e Christian Carafa • Via Lungomare 145, Fossacesia Marina (CH).</p>
 </div></footer>
+
+<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Attiva o metti in pausa la musica">
+<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+<span id="musicLbl">Musica</span>
+</button>
+<div id="yt-audio-wrap" aria-hidden="true"><div id="yt-audio"></div></div>
 
 <nav class="bar" aria-label="Azioni rapide">
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Menù</a>
@@ -375,6 +394,53 @@ footer .foot-logo img{width:100%;height:auto}
   rs.addEventListener('touchstart',stopR,{passive:true});
   rs.addEventListener('touchend',startR,{passive:true});
   showR(0);startR();
+
+  /* Musica di sottofondo: "La mia Star" (0:00 -> 1:13 / 73s) via YouTube IFrame API */
+  var mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),ytPlayer=null,ytReady=false,wantPlay=false,loopT=null,END_SEC=73;
+  function setUI(on){
+    mBtn.classList.toggle('playing',on);
+    mBtn.setAttribute('aria-pressed',on?'true':'false');
+    mLbl.textContent=on?'Pausa':'Musica';
+  }
+  function startLoopCheck(){
+    clearInterval(loopT);
+    loopT=setInterval(function(){
+      if(ytPlayer&&ytReady&&wantPlay&&ytPlayer.getCurrentTime&&ytPlayer.getCurrentTime()>=END_SEC){
+        ytPlayer.seekTo(0,true);
+      }
+    },400);
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    ytPlayer=new YT.Player('yt-audio',{
+      height:'1',width:'1',videoId:'q3cF6pzIN3c',
+      playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,start:0,end:END_SEC},
+      events:{
+        onReady:function(){
+          ytReady=true;
+          if(wantPlay){ytPlayer.seekTo(0,true);ytPlayer.playVideo();startLoopCheck();}
+        },
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.ENDED&&wantPlay){ytPlayer.seekTo(0,true);ytPlayer.playVideo();}
+          else if(e.data===YT.PlayerState.PLAYING){setUI(true);startLoopCheck();}
+          else if(e.data===YT.PlayerState.PAUSED){setUI(false);clearInterval(loopT);}
+        }
+      }
+    });
+  };
+  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  mBtn.addEventListener('click',function(){
+    if(!wantPlay){
+      wantPlay=true;setUI(true);
+      if(ytPlayer&&ytReady){
+        var cur=ytPlayer.getCurrentTime?ytPlayer.getCurrentTime():0;
+        if(cur>=END_SEC||cur<0)ytPlayer.seekTo(0,true);
+        ytPlayer.playVideo();startLoopCheck();
+      }
+    }else{
+      wantPlay=false;setUI(false);clearInterval(loopT);
+      if(ytPlayer&&ytReady)ytPlayer.pauseVideo();
+    }
+  });
 })();
 </script>
 </body>
