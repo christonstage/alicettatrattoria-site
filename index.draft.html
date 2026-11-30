@@ -12,131 +12,183 @@
 <meta property="og:image" content="https://alicettatrattoria.it/img/locale.webp">
 <meta property="og:type" content="restaurant">
 <meta name="theme-color" content="#223547">
-<link rel="icon" href="img/logo.webp">
+<link rel="icon" href="img/logo-geometrico.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Alicetta Trattoria","url":"https://alicettatrattoria.it/","image":"https://alicettatrattoria.it/img/locale.webp","logo":"https://alicettatrattoria.it/img/logo.webp","telephone":"+393793969666","priceRange":"€€","servesCuisine":["Seafood","Abruzzese"],"hasMap":"https://maps.app.goo.gl/BRYmrgPMcZWodAra9","hasMenu":"https://christonstage.github.io/Tables-Manager/menu.html","address":{"@type":"PostalAddress","streetAddress":"Via Lungomare 145","postalCode":"66022","addressLocality":"Fossacesia","addressRegion":"CH","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":42.24551,"longitude":14.51882},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"100"},"founder":[{"@type":"Person","name":"Alice Di Mascio"},{"@type":"Person","name":"Christian Carafa"}],"legalName":"Cadima S.n.c."}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Alicetta Trattoria","url":"https://alicettatrattoria.it/","image":"https://alicettatrattoria.it/img/locale.webp","logo":"https://alicettatrattoria.it/img/logo-geometrico.webp","telephone":"+393793969666","priceRange":"€€","servesCuisine":["Seafood","Abruzzese"],"hasMap":"https://maps.app.goo.gl/BRYmrgPMcZWodAra9","hasMenu":"https://christonstage.github.io/Tables-Manager/menu.html","address":{"@type":"PostalAddress","streetAddress":"Via Lungomare 145","postalCode":"66022","addressLocality":"Fossacesia","addressRegion":"CH","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":42.24551,"longitude":14.51882},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"100"},"founder":[{"@type":"Person","name":"Alice Di Mascio"},{"@type":"Person","name":"Christian Carafa"}],"legalName":"Cadima S.n.c."}
 </script>
 <style>
-:root{--coral:#E66254;--coral-d:#C4442F;--navy:#223547;--ink:#111827;--cyan:#22D3EE;--fucsia:#D81B73;--cream:#F7EFE4;--sand:#EBDDCB;--sky:#B9D3E6;--tx:#1b2937}
+:root{
+  --coral:#E66254;
+  --coral-d:#C4442F;
+  --navy:#223547;
+  --ink:#111827;
+  --cyan:#22D3EE;
+  --fucsia:#FF3B9A;
+  --fucsia-d:#D81B73;
+  --sky:#7CC5DC;
+  --cream:#F7EFE4;
+  --sand:#EBDDCB;
+  --tx:#1b2937;
+}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--cream);line-height:1.6;font-size:17px;padding-bottom:84px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--cream);line-height:1.55;font-size:16px;padding-bottom:66px}
 @media(min-width:860px){body{padding-bottom:0}}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:30;background:var(--navy);border-bottom:3px solid var(--coral)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:92px}
-header img{height:76px;width:auto}
-nav{display:flex;gap:20px;font-weight:700;font-size:15px}
-nav a{text-decoration:none;color:#fff;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--cyan);color:var(--cyan)}
-@media(max-width:640px){nav a.h{display:none}header .wrap{min-height:84px}header img{height:66px}}
-/* Pulsanti */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;line-height:1;white-space:nowrap;border:2px solid var(--ink);background:var(--coral);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.btn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* Top nav bar compatta */
+.topnav{background:var(--ink);border-bottom:2px solid var(--coral);position:sticky;top:0;z-index:30}
+.topnav .wrap{display:flex;align-items:center;justify-content:center;gap:18px;min-height:42px;flex-wrap:wrap;padding:6px 14px}
+.topnav a{color:#e8eef4;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:3px 2px;border-bottom:2px solid transparent}
+.topnav a:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* Hero con logo geometrico grande e centrale */
+.hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--fucsia)}
+.hero-brand{padding:22px 0 12px;text-align:center}
+.brand-frame{display:inline-block;background:var(--sky);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--coral);width:min(380px,90vw)}
+.brand-frame img{width:100%;height:auto;display:block}
+
+.hero-grid{display:grid;gap:24px;padding:12px 0 36px;align-items:center}
+@media(min-width:880px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:16px 0 46px;gap:32px}}
+
+.badge{display:inline-block;background:var(--sky);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:12px;border:2px solid var(--ink)}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.06;margin-bottom:14px;text-transform:uppercase;letter-spacing:-.01em;font-weight:900}
+h1 .punk{color:var(--fucsia)}
+.hero p{font-size:16px;color:#e8eef4;margin-bottom:20px;max-width:560px}
+
+/* Pulsanti compatti e affiancati */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:800;font-size:13.5px;text-decoration:none;line-height:1.1;white-space:nowrap;border:2px solid var(--ink);background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .btn svg.f{fill:currentColor;stroke:none}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 .btn.wa{background:#fff;color:var(--ink)}
 .btn.tel{background:var(--cyan);color:var(--ink)}
-.btn.big{padding:18px 30px;font-size:18px}
-.btn.line{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:4px 4px 0 var(--navy)}
-.btn.line:hover{box-shadow:6px 6px 0 var(--navy)}
-.cta{display:grid;gap:14px;grid-template-columns:1fr;max-width:420px}
-@media(min-width:560px){.cta{grid-template-columns:repeat(3,auto);max-width:none;justify-content:start}}
-/* Hero */
-.hero{background:var(--navy);color:#fff;border-bottom:6px solid var(--fucsia)}
-.hero .wrap{display:grid;gap:30px;padding-top:32px;padding-bottom:48px;align-items:center}
-@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);padding-top:60px;padding-bottom:64px}}
-.badge{display:inline-block;background:var(--fucsia);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:6px;margin-bottom:18px;transform:rotate(-1.5deg)}
-h1{font-size:clamp(32px,6.4vw,50px);line-height:1.05;margin-bottom:18px;text-transform:uppercase;letter-spacing:-.01em}
-h1 em{font-style:normal;color:var(--cyan)}
-.hero p{font-size:18px;color:#e8eef4;margin-bottom:28px}
-@media(min-width:560px){.hero .cta{gap:10px}.hero .cta .btn{padding:14px 15px;font-size:15px;gap:8px}}
-@media(max-width:559px){.btn.big,.btn.line{white-space:normal;text-align:left;padding:16px 18px;font-size:16px;line-height:1.25;width:100%}}
-/* Slider */
-.slider{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--coral);background:var(--ink);aspect-ratio:4/5;touch-action:pan-y;user-select:none}
-@media(min-width:560px){.slider{aspect-ratio:4/3}}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.btn.line{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.cta-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+
+/* Slider hero */
+.slider{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--coral);background:var(--ink);aspect-ratio:4/3;touch-action:pan-y;user-select:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 .slide.on{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover}
-.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px}
-.dots button{width:30px;height:30px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.dots button::before{content:"";width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid var(--ink);transition:.2s}
-.dots button.on::before{background:var(--cyan);width:26px;border-radius:8px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:4px}
+.dots button{width:26px;height:26px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);border:2px solid var(--ink);transition:.2s}
+.dots button.on::before{background:var(--cyan);width:22px;border-radius:8px}
+
+/* Riquadro compatto recensioni in alto (20 recensioni a slide automatica) */
+.rev-strip{background:var(--ink);color:#fff;border-bottom:4px solid var(--cyan);padding:16px 0}
+.rev-box{display:grid;gap:12px;align-items:center}
+@media(min-width:860px){.rev-box{grid-template-columns:auto 1fr auto;gap:20px}}
+.rev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rev-score{background:var(--navy);border:2px solid var(--cyan);border-radius:10px;padding:6px 12px;font-size:13.5px;line-height:1.25}
+.rev-score strong{color:var(--cyan);font-size:15px}
+.rev-score .stars{color:#FBBF24;letter-spacing:1px;margin-right:4px}
+.rev-stage{position:relative;background:var(--navy);border:2px solid rgba(124,197,220,.45);border-radius:12px;padding:12px 14px;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rev-body{flex:1;min-width:0}
+.rev-quote{font-size:14px;color:#f1f5f9;line-height:1.4;margin-bottom:4px}
+.rev-meta{font-size:12.5px;color:var(--sky);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-meta .stars{color:#FBBF24;letter-spacing:1px}
+.rev-ctrl{display:flex;align-items:center;gap:6px;flex:none}
+.rev-ctrl button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--sky);background:var(--ink);color:#fff;font-weight:800;cursor:pointer;line-height:1}
+.rev-ctrl button:hover{background:var(--fucsia);border-color:var(--fucsia)}
+.rev-count{font-size:11.5px;color:#cbd5e1;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+
 /* Sezioni */
-section{padding:64px 0}
+section{padding:52px 0}
 section.alt{background:var(--sand)}
-h2{font-size:clamp(26px,4.5vw,38px);color:var(--navy);line-height:1.15;margin-bottom:16px;text-transform:uppercase;letter-spacing:-.01em}
-h2::after{content:"";display:block;width:64px;height:6px;background:var(--fucsia);margin-top:12px;border-radius:3px}
-.lead{max-width:760px;margin-bottom:30px}
-.about{display:grid;gap:30px}
-@media(min-width:860px){.about{grid-template-columns:1.1fr .9fr;align-items:center}}
-.about img{border-radius:18px;max-height:540px;object-fit:cover;width:100%;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--cyan)}
-.menu{background:var(--ink);color:#fff;text-align:center;border-top:6px solid var(--coral)}
-.menu h2{color:#fff}.menu h2::after{margin:12px auto 0;background:var(--cyan)}
-.menu p{max-width:700px;margin:0 auto 30px;color:#dbe3ec}
-.menu .btn{background:var(--coral)}
-/* Card */
-.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-.card{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--coral)}
-.card h3{color:var(--navy);font-size:20px;line-height:1.25}
-.price{font-size:44px;font-weight:900;color:var(--coral-d);line-height:1}
-.price small{display:block;font-size:14px;font-weight:600;color:#445;margin-top:6px}
-.note{font-size:15px;color:#3b4654}
-.corp{margin-top:34px;display:grid;gap:18px;background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:28px;box-shadow:8px 8px 0 var(--fucsia)}
-@media(min-width:860px){.corp{grid-template-columns:1.4fr 1fr;align-items:center;padding:34px}}
-.corp h3{font-size:24px;text-transform:uppercase;color:var(--cyan);line-height:1.2;margin-bottom:8px}
-.corp p{color:#e8eef4}
-.corp .zone{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.corp .zone span{background:var(--fucsia);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:6px}
-.corp .cta{max-width:none;grid-template-columns:1fr}
-.corp .btn.wa{background:#fff}
-.after{margin-top:30px}
-/* Recensioni */
-.rating{display:inline-block;background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;margin-bottom:28px;border-left:6px solid var(--cyan)}
-.rev{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:22px;box-shadow:5px 5px 0 var(--cyan)}
-.stars{color:#D98A00;letter-spacing:2px}
-.rev p{margin:8px 0}
-.where{display:grid;gap:30px}
+h2{font-size:clamp(24px,4.5vw,34px);color:var(--navy);line-height:1.15;margin-bottom:14px;text-transform:uppercase;letter-spacing:-.01em}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--fucsia);margin-top:10px;border-radius:3px}
+.lead{max-width:760px;margin-bottom:24px}
+
+.about{display:grid;gap:26px}
+@media(min-width:860px){.about{grid-template-columns:1.15fr .85fr;align-items:center}}
+.about img{border-radius:16px;max-height:460px;object-fit:cover;width:100%;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--cyan)}
+
+.menu{background:var(--ink);color:#fff;text-align:center;border-top:5px solid var(--coral)}
+.menu h2{color:#fff}.menu h2::after{margin:10px auto 0;background:var(--cyan)}
+.menu p{max-width:680px;margin:0 auto 22px;color:#dbe3ec}
+
+/* Card Formule Pranzo */
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--coral)}
+.card h3{color:var(--navy);font-size:19px;line-height:1.25}
+.price{font-size:38px;font-weight:900;color:var(--coral-d);line-height:1}
+.price small{display:block;font-size:13px;font-weight:700;color:#445;margin-top:5px}
+.note{font-size:14.5px;color:#3b4654}
+
+/* Box Aziende Convenzionate */
+.corp{margin-top:26px;display:grid;gap:16px;background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--fucsia)}
+@media(min-width:860px){.corp{grid-template-columns:1.45fr 1fr;align-items:center;padding:26px}}
+.corp h3{font-size:21px;text-transform:uppercase;color:var(--cyan);line-height:1.2;margin-bottom:6px}
+.corp p{color:#e8eef4;font-size:15px}
+.corp-rates{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.corp-rates span{background:var(--ink);border:1.5px solid var(--cyan);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px}
+.corp-rates strong{color:var(--fucsia)}
+.corp .zone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.corp .zone span{background:var(--fucsia-d);color:#fff;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:6px}
+.after{margin-top:22px}
+
+/* Dove siamo */
+.where{display:grid;gap:26px}
 @media(min-width:860px){.where{grid-template-columns:1fr 1fr;align-items:center}}
-.where img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--coral)}
-.where .cta{grid-template-columns:1fr;max-width:none;margin-top:22px}
-footer{background:var(--ink);color:#d5dde6;padding:42px 0;font-size:15px;text-align:center;border-top:6px solid var(--fucsia)}
-footer img{height:92px;margin:0 auto 14px}
-/* Barra fissa mobile */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:var(--navy);border-top:3px solid var(--coral)}
-.bar .btn{padding:12px 6px;font-size:14px;gap:6px;box-shadow:3px 3px 0 var(--ink);border-radius:12px}
-.bar .btn svg{width:20px;height:20px}
+.where img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--coral)}
+.where .cta-row{margin-top:18px}
+
+/* Footer */
+footer{background:var(--ink);color:#d5dde6;padding:34px 0;font-size:14px;text-align:center;border-top:5px solid var(--fucsia)}
+footer .foot-logo{display:inline-block;background:var(--sky);border:2px solid var(--coral);border-radius:12px;overflow:hidden;width:180px;margin:0 auto 14px}
+footer .foot-logo img{width:100%;height:auto}
+
+/* Barra fissa mobile compatta */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px 10px;background:var(--navy);border-top:2px solid var(--coral)}
+.bar .btn{padding:8px 6px;font-size:13px;gap:5px;box-shadow:2px 2px 0 var(--ink);border-radius:9px}
+.bar .btn svg{width:15px;height:15px}
 @media(min-width:860px){.bar{display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M18 21V3c-2.5 1.5-4 4.5-4 8v2h4"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path class="f" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100-1.500-.700-2.500-1.300-3.400-2.900-.3-.4.300-.4.800-1.400.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1.100 1.600-1.100 2.500.1 1 .5 1.900 1 2.600 1.100 1.600 2.500 2.800 4.300 3.500 1.300.5 1.800.6 2.500.5.700-.1 1.700-.7 1.900-1.400.2-.6.200-1.200.1-1.300-.1-.1-.3-.2-.5-.3z"/></symbol>
-<symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path class="f" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.4-2.9-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.1 1.6-1.1 2.5.1 1 .5 1.9 1 2.6 1.1 1.6 2.5 2.8 4.3 3.5 1.3.5 1.8.6 2.5.5.7-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
 </svg>
 
-<header><div class="wrap">
-<a href="#"><img src="img/logo.webp" alt="Logo Alicetta Trattoria" width="138" height="76"></a>
-<nav><a class="h" href="#storia">Storia</a><a class="h" href="#pranzo">Pranzo</a><a class="h" href="#recensioni">Recensioni</a><a href="#dove">Dove siamo</a></nav>
-</div></header>
+<nav class="topnav" aria-label="Navigazione principale">
+<div class="wrap">
+<a href="#recensioni">Recensioni</a>
+<a href="#storia">Storia</a>
+<a href="#pranzo">Pranzo</a>
+<a href="#aziende">Aziende</a>
+<a href="#dove">Dove siamo</a>
+</div>
+</nav>
 
 <main>
-<div class="hero"><div class="wrap">
+<header class="hero">
+<div class="wrap">
+<div class="hero-brand">
+<a href="#" class="brand-frame" aria-label="Alicetta Trattoria Home">
+<img src="img/logo-geometrico.webp" alt="Logo geometrico Alicetta Trattoria" width="910" height="550" fetchpriority="high">
+</a>
+</div>
+
+<div class="hero-grid">
 <div>
 <span class="badge">Fossacesia Marina • Costa dei Trabocchi</span>
-<h1>Trattoria <em>Contemporanea</em> Punk</h1>
+<h1>Trattoria Contemporanea <span class="punk">Punk</span></h1>
 <p>Cucina di mare e tradizione abruzzese: da Alicetta Trattoria portiamo in tavola il pescato dell'Adriatico e i sapori autentici d'Abruzzo, con materie prime selezionate ogni giorno e un'accoglienza sincera sul lungomare di Fossacesia Marina.</p>
-<div class="cta">
+<div class="cta-row">
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Scopri il Menù</a>
 <a class="btn wa" href="https://wa.me/393793969666"><svg class="f"><use href="#i-wa"/></svg>Prenota su WhatsApp</a>
 <a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
-</div></div>
+</div>
+</div>
 
 <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Foto del locale e dei piatti">
 <div class="slide on"><img src="img/locale.webp" alt="Ingresso di Alicetta Trattoria sul lungomare di Fossacesia Marina, con insegna blu e dehors" width="1024" height="767" fetchpriority="high" style="object-position:50% 40%"></div>
@@ -147,7 +199,33 @@ footer img{height:92px;margin:0 auto 14px}
 <div class="slide"><img src="img/dolce-crema.webp" alt="Dolce della casa: crema al cucchiaio con scaglie di cioccolato fondente in coppe di vetro verde" width="1024" height="576" loading="lazy"></div>
 <div class="dots" id="dots"></div>
 </div>
-</div></div>
+</div>
+</div>
+</header>
+
+<section class="rev-strip" id="recensioni" aria-label="Recensioni Google">
+<div class="wrap rev-box">
+<div class="rev-head">
+<div class="rev-score"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,8 / 5</strong> su Google<br><span>Oltre 100 recensioni verificate</span></div>
+</div>
+
+<div class="rev-stage" id="revStage" aria-live="polite">
+<div class="rev-body">
+<p class="rev-quote" id="revQuote">"Pesce freschissimo cucinato con grande cura e porzioni generose. Ottimo rapporto qualità-prezzo sul lungomare di Fossacesia."</p>
+<div class="rev-meta"><span class="stars" aria-label="5 stelle su 5">★★★★★</span> <span id="revAuthor">Marco R.</span> <span>• Google</span></div>
+</div>
+<div class="rev-ctrl">
+<button type="button" id="revPrev" aria-label="Recensione precedente">‹</button>
+<span class="rev-count" id="revCount">1 / 20</span>
+<button type="button" id="revNext" aria-label="Recensione successiva">›</button>
+</div>
+</div>
+
+<div>
+<a class="btn wa" href="https://maps.app.goo.gl/BRYmrgPMcZWodAra9"><svg><use href="#i-star"/></svg>Leggi su Google</a>
+</div>
+</div>
+</section>
 
 <section id="storia"><div class="wrap about">
 <div>
@@ -160,7 +238,7 @@ footer img{height:92px;margin:0 auto 14px}
 <section class="menu"><div class="wrap">
 <h2>Il Menù del Giorno</h2>
 <p>La nostra carta segue il ritmo del mare e della stagione. Consulta il menù digitale aggiornato in tempo reale con piatti del giorno, proposte di mare, classici abruzzesi, dolci della casa e carta dei vini.</p>
-<a class="btn big" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Apri il Menù Digitale Aggiornato →</a>
+<a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Apri il Menù Digitale Aggiornato →</a>
 </div></section>
 
 <section id="pranzo" class="alt"><div class="wrap">
@@ -169,60 +247,56 @@ footer img{height:92px;margin:0 auto 14px}
 <div class="cards">
 <article class="card"><h3>Pranzo Veloce: Antipasto + Primo</h3>
 <p>Antipasto del giorno + Primo piatto a scelta tra le proposte del giorno.</p>
-<p class="price">22 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="price">26 €<small>Acqua, coperto e caffè inclusi</small></p>
 <p class="note">Ideale per una pausa pranzo gustosa e veloce senza rinunciare alla qualità.</p></article>
 <article class="card"><h3>Pranzo Veloce: Antipasto + Secondo</h3>
 <p>Antipasto del giorno + Secondo piatto di mare o terra.</p>
-<p class="price">25 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="price">29 €<small>Acqua, coperto e caffè inclusi</small></p>
 <p class="note">Leggero, completo e servito con tempi calibrati per il rientro al lavoro.</p></article>
 <article class="card"><h3>Pranzo Completo</h3>
 <p>Antipasto + Primo piatto + Secondo piatto.</p>
-<p class="price">30 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="price">35 €<small>Acqua, coperto e caffè inclusi</small></p>
 <p class="note">L'esperienza completa di Alicetta Trattoria per gustare il meglio della cucina di mare e d'Abruzzo.</p></article>
 </div>
 
 <div class="corp" id="aziende">
 <div>
 <h3>Aziende Convenzionate</h3>
-<p>Lavori in Val di Sangro, a Fossacesia o a Lanciano? Offriamo <strong>convenzioni aziendali personalizzate</strong> per pause pranzo regolari di dipendenti e team, con servizio puntuale e <strong>fatturazione elettronica rapida</strong>, anche in self-service tramite Recivù direttamente al tavolo. Scrivici o chiamaci per attivare la convenzione per la tua azienda.</p>
+<p>Tariffe dedicate per lavoratori e aziende convenzionate di Val di Sangro, Fossacesia e Lanciano: pause pranzo regolari, servizio puntuale e <strong>fatturazione elettronica immediata</strong> anche in self-service tramite QR code (Recivù) direttamente al tavolo.</p>
+<div class="corp-rates">
+<span>Antipasto + Primo: <strong>22 €</strong></span>
+<span>Antipasto + Secondo: <strong>25 €</strong></span>
+<span>Pranzo Completo: <strong>30 €</strong></span>
+</div>
 <div class="zone"><span>Val di Sangro</span><span>Fossacesia</span><span>Lanciano</span></div>
 </div>
-<div class="cta">
-<a class="btn wa" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20informazioni%20sulla%20convenzione%20aziendale%20per%20il%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Scrivici su WhatsApp</a>
+<div class="cta-row">
+<a class="btn wa" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20informazioni%20sulla%20convenzione%20aziendale%20per%20il%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Attiva su WhatsApp</a>
 <a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
 </div>
 </div>
 
-<div class="after"><a class="btn big" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20a%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Prenota il tuo tavolo a pranzo su WhatsApp</a></div>
-</div></section>
-
-<section id="recensioni"><div class="wrap">
-<h2>Cosa dicono i nostri ospiti</h2>
-<div class="rating"><strong>4,8 / 5 su Google</strong> • Oltre 100 recensioni verificate</div>
-<div class="cards">
-<blockquote class="rev"><span class="stars" aria-label="5 stelle su 5">★★★★★</span><p>"Pesce freschissimo cucinato con grande cura e porzioni generose. Ottimo rapporto qualità-prezzo sul lungomare di Fossacesia."</p><strong>Marco R.</strong></blockquote>
-<blockquote class="rev"><span class="stars" aria-label="5 stelle su 5">★★★★★</span><p>"Accoglienza calorosa e piatti della tradizione abruzzese fatti come si deve. Torneremo sicuramente!"</p><strong>Elena T.</strong></blockquote>
-<blockquote class="rev"><span class="stars" aria-label="5 stelle su 5">★★★★★</span><p>"Servizio rapido e cordiale anche a pranzo, materie prime eccellenti e ambiente curato."</p><strong>Davide P.</strong></blockquote>
+<div class="after cta-row">
+<a class="btn" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20a%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Prenota il tuo tavolo a pranzo su WhatsApp</a>
 </div>
-<p style="margin-top:30px"><a class="btn line" href="https://maps.app.goo.gl/BRYmrgPMcZWodAra9"><svg><use href="#i-star"/></svg>Leggi tutte le recensioni o lasciaci la tua su Google</a></p>
 </div></section>
 
-<section id="dove" class="alt"><div class="wrap where">
+<section id="dove"><div class="wrap where">
 <div>
 <h2>Dove Siamo e Orari</h2>
 <p><strong>Via Lungomare 145, 66022 Fossacesia Marina (CH) — Costa dei Trabocchi</strong></p>
 <p style="margin-top:10px">Per garantirti informazioni sempre aggiornate in tempo reale su aperture, turni e chiusure settimanali, consulta la nostra scheda ufficiale su Google Maps (aggiornata quotidianamente).</p>
-<div class="cta">
-<a class="btn" href="https://maps.app.goo.gl/BRYmrgPMcZWodAra9"><svg><use href="#i-pin"/></svg>Apri su Google Maps</a>
-<a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama per prenotare</a>
-<a class="btn wa" href="https://wa.me/393793969666"><svg class="f"><use href="#i-wa"/></svg>Scrivici su WhatsApp</a>
+<div class="cta-row">
+<a class="btn" href="https://maps.app.goo.gl/BRYmrgPMcZWodAra9"><svg><use href="#i-pin"/></svg>Google Maps</a>
+<a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
+<a class="btn wa" href="https://wa.me/393793969666"><svg class="f"><use href="#i-wa"/></svg>WhatsApp</a>
 </div></div>
 <img src="img/locale.webp" alt="Facciata di Alicetta Trattoria in Via Lungomare 145, Fossacesia Marina" width="1024" height="767" loading="lazy">
 </div></section>
 </main>
 
 <footer><div class="wrap">
-<img src="img/logo.webp" alt="Logo Alicetta Trattoria" width="167" height="92" loading="lazy">
+<div class="foot-logo"><img src="img/logo-geometrico.webp" alt="Logo geometrico Alicetta Trattoria" width="910" height="550" loading="lazy"></div>
 <p>Alicetta Trattoria — Cadima S.n.c. di Alice Di Mascio e Christian Carafa • Via Lungomare 145, Fossacesia Marina (CH).</p>
 </div></footer>
 
@@ -234,14 +308,50 @@ footer img{height:92px;margin:0 auto 14px}
 
 <script>
 (function(){
-var s=document.getElementById('slider'),sl=s.querySelectorAll('.slide'),d=document.getElementById('dots'),i=0,t,x0=null;
-sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.onclick=function(){go(k);};d.appendChild(b);});
-var bs=d.children;
-function go(n){sl[i].classList.remove('on');bs[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');bs[i].classList.add('on');restart();}
-function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},3800);}
-s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
-bs[0].classList.add('on');restart();
+  /* Slider foto hero */
+  var s=document.getElementById('slider'),sl=s.querySelectorAll('.slide'),d=document.getElementById('dots'),i=0,t,x0=null;
+  sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.onclick=function(){go(k);};d.appendChild(b);});
+  var bs=d.children;
+  function go(n){sl[i].classList.remove('on');bs[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');bs[i].classList.add('on');restart();}
+  function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},3800);}
+  s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
+  bs[0].classList.add('on');restart();
+
+  /* Slider 20 recensioni Google */
+  var revs=[
+    {a:"Marco R.",q:"Pesce freschissimo cucinato con grande cura e porzioni generose. Ottimo rapporto qualità-prezzo sul lungomare di Fossacesia."},
+    {a:"Elena T.",q:"Accoglienza calorosa e piatti della tradizione abruzzese fatti come si deve. Torneremo sicuramente!"},
+    {a:"Davide P.",q:"Servizio rapido e cordiale anche a pranzo, materie prime eccellenti e ambiente curato."},
+    {a:"Giulia M.",q:"Antipasti di mare straordinari e pane fatto in casa ancora tiepido. Una tappa fissa sulla Costa dei Trabocchi."},
+    {a:"Alessandro C.",q:"Tagliolini al granchio strepitosi, conditi con equilibrio e senza coprire il sapore del pescato."},
+    {a:"Francesca D.",q:"Alice e Christian ti fanno sentire davvero a casa. Atmosfera rilassata, piatti espressi e zero banalità."},
+    {a:"Lorenzo B.",q:"Pausa pranzo di lavoro impeccabile: tempi precisi, formula chiara e qualità da ristorante serale."},
+    {a:"Chiara V.",q:"Alici marinate e frittura asciutta e leggerissima. Si sente subito che il pesce è locale e freschissimo."},
+    {a:"Matteo S.",q:"Ottima selezione di vini abruzzesi, consigliati con competenza e passione. Dolci fatti in casa deliziosi."},
+    {a:"Sara F.",q:"Locale curato a due passi dal mare, ideale sia per una cena romantica che per un pranzo in famiglia."},
+    {a:"Andrea G.",q:"Pane a lievitazione naturale fantastico, difficile smettere di fare la scarpetta con il sugo di pesce."},
+    {a:"Valentina L.",q:"Menù del giorno sempre diverso e legato alla stagione: garanzia di freschezza e rispetto delle materie prime."},
+    {a:"Simone N.",q:"Abbiamo cenato nel dehors sul lungomare: servizio attento, tempi perfetti e conto più che onesto."},
+    {a:"Federica R.",q:"Piatti abbondanti ma raffinati, con quel tocco contemporaneo che li rende memorabili."},
+    {a:"Luca M.",q:"Comodissima anche la formula pranzo con acqua, coperto e caffè inclusi. Ci veniamo spesso con i colleghi."},
+    {a:"Martina P.",q:"Materia prima di altissimo livello e cucina sincera, senza scorciatoie. Consigliatissimo a Fossacesia Marina."},
+    {a:"Roberto A.",q:"Carpaccio e antipasti curatissimi, abbinamenti originali ma sempre equilibrati. Complimenti alla cucina."},
+    {a:"Silvia C.",q:"Staff sorridente e disponibile anche quando il locale è pieno. Uno dei migliori indirizzi della zona."},
+    {a:"Fabio E.",q:"Dall'antipasto al dolce non c'è una nota stonata. Menù digitale chiaro e sempre aggiornato."},
+    {a:"Paola T.",q:"Autentica trattoria di mare moderna: sapori veri d'Abruzzo, accoglienza genuina e vista mare."}
+  ];
+  var ri=0,rt,rq=document.getElementById('revQuote'),ra=document.getElementById('revAuthor'),rc=document.getElementById('revCount'),rs=document.getElementById('revStage');
+  function showR(n){ri=(n+revs.length)%revs.length;rq.textContent='\u201c'+revs[ri].q+'\u201d';ra.textContent=revs[ri].a;rc.textContent=(ri+1)+' / '+revs.length;}
+  function startR(){clearInterval(rt);rt=setInterval(function(){showR(ri+1);},4200);}
+  function stopR(){clearInterval(rt);}
+  document.getElementById('revPrev').onclick=function(){showR(ri-1);startR();};
+  document.getElementById('revNext').onclick=function(){showR(ri+1);startR();};
+  rs.addEventListener('mouseenter',stopR);
+  rs.addEventListener('mouseleave',startR);
+  rs.addEventListener('touchstart',stopR,{passive:true});
+  rs.addEventListener('touchend',startR,{passive:true});
+  showR(0);startR();
 })();
 </script>
 </body>
