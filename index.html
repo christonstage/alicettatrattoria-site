@@ -43,16 +43,21 @@ img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 
-/* Top nav bar fucsia: 2 righe da 3 voci su mobile (zero tagli), 1 riga su desktop */
+/* Top nav bar fucsia + tasto PRENOTA in alto a destra (font Bungee, più grande) */
 .topnav{background:var(--ink);border-bottom:2px solid var(--fucsia);position:sticky;top:0;z-index:30}
-.topnav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:6px 8px;padding:8px 10px}
-@media(min-width:680px){.topnav .wrap{display:flex;justify-content:center;gap:18px;min-height:44px;padding:6px 14px}}
-.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:4px 4px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px}
+.nav-links{display:grid;grid-template-columns:repeat(3,auto);align-items:center;gap:4px 10px;flex:1;justify-content:start}
+@media(min-width:860px){.topnav .wrap{padding:8px 18px;gap:18px}.nav-links{display:flex;align-items:center;gap:18px}}
+.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:3px 2px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s,transform .12s}
 .topnav a:hover,.topnav a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
-.topnav a.nav-menu{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
+.topnav a.nav-menu{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
 .topnav a.nav-menu svg{width:13px;height:13px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .topnav a.nav-menu:hover,.topnav a.nav-menu:focus-visible{background:var(--fucsia);color:#fff;border-color:var(--cyan);box-shadow:2px 2px 0 var(--cyan)}
 .topnav a.nav-menu:hover svg{stroke:#fff}
+.topnav a.nav-book{flex:none;font-family:var(--font-pop);font-size:14px;font-weight:400;letter-spacing:.05em;color:#fff;background:var(--fucsia);border:2px solid var(--cyan);border-radius:10px;padding:8px 12px;line-height:1;box-shadow:3px 3px 0 var(--cyan);text-shadow:1px 1px 0 var(--ink);border-bottom-width:2px}
+.topnav a.nav-book:hover,.topnav a.nav-book:focus-visible{background:#ff4da0;color:#fff;border-color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--cyan)}
+@media(min-width:860px){.topnav a{font-size:13.5px}.topnav a.nav-book{font-size:16px;padding:9px 16px}}
+section[id]{scroll-margin-top:76px}
 
 /* Hero con logo geometrico grande e centrale */
 .hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--fucsia)}
@@ -242,12 +247,15 @@ footer .foot-logo img{width:100%;height:auto}
 
 <nav class="topnav" aria-label="Navigazione principale">
 <div class="wrap">
+<div class="nav-links">
 <a href="#recensioni">Recensioni</a>
 <a href="#chi-siamo">Chi Siamo</a>
 <a class="nav-menu" href="https://christonstage.github.io/Tables-Manager/menu.html" title="Menù del Giorno / Carta Vini / Allergeni"><svg><use href="#i-menu"/></svg>Menù</a>
 <a href="#pranzo">Pranzo</a>
 <a href="#aziende">Aziende</a>
 <a href="#dove">Dove siamo</a>
+</div>
+<a class="nav-book" href="#prenota">Prenota</a>
 </div>
 </nav>
 
@@ -337,53 +345,7 @@ footer .foot-logo img{width:100%;height:auto}
 <img src="img/pane-fette.webp" alt="Fette di pane fatto in casa in una ciotola corallo con il marchio Alicetta" width="506" height="900" loading="lazy">
 </div></section>
 
-<section class="menu"><div class="wrap">
-<h2>Il Menù del Giorno</h2>
-<p>La nostra carta segue il ritmo del mare e della stagione. Consulta il menù digitale aggiornato in tempo reale con piatti del giorno, proposte di mare, classici abruzzesi, dolci della casa e carta dei vini.</p>
-<a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Apri il Menù Digitale Aggiornato →</a>
-</div></section>
-
-<section id="pranzo" class="alt"><div class="wrap">
-<h2>Le Nostre Formule Pranzo</h2>
-<p class="lead">Ideali sia per chi lavora in zona (Val di Sangro, Fossacesia, Lanciano) e cerca un servizio rapido e puntuale, sia per chi vuole godersi un pranzo completo vista mare. Tutte le formule includono <strong>coperto, acqua e caffè</strong>.</p>
-<div class="cards">
-<article class="card"><h3>Pranzo Veloce: Antipasto + Primo</h3>
-<p>Antipasto del giorno + Primo piatto a scelta tra le proposte del giorno.</p>
-<p class="price">26 €<small>Acqua, coperto e caffè inclusi</small></p>
-<p class="note">Ideale per una pausa pranzo gustosa e veloce senza rinunciare alla qualità.</p></article>
-<article class="card"><h3>Pranzo Veloce: Antipasto + Secondo</h3>
-<p>Antipasto del giorno + Secondo piatto di mare o terra.</p>
-<p class="price">29 €<small>Acqua, coperto e caffè inclusi</small></p>
-<p class="note">Leggero, completo e servito con tempi calibrati per il rientro al lavoro.</p></article>
-<article class="card"><h3>Pranzo Completo</h3>
-<p>Antipasto + Primo piatto + Secondo piatto.</p>
-<p class="price">35 €<small>Acqua, coperto e caffè inclusi</small></p>
-<p class="note">L'esperienza completa di Alicetta Trattoria per gustare il meglio della cucina di mare e d'Abruzzo.</p></article>
-</div>
-
-<div class="corp" id="aziende">
-<div>
-<h3>Aziende Convenzionate</h3>
-<p>Tariffe dedicate per lavoratori e aziende convenzionate di Val di Sangro, Fossacesia e Lanciano: pause pranzo regolari, servizio puntuale e <strong>fatturazione elettronica immediata</strong> anche in self-service tramite QR code (Recivù) direttamente al tavolo.</p>
-<div class="corp-rates">
-<span>Antipasto + Primo: <strong>22 €</strong></span>
-<span>Antipasto + Secondo: <strong>25 €</strong></span>
-<span>Pranzo Completo: <strong>30 €</strong></span>
-</div>
-<div class="zone"><span>Val di Sangro</span><span>Fossacesia</span><span>Lanciano</span></div>
-</div>
-<div class="cta-row">
-<a class="btn wa" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20informazioni%20sulla%20convenzione%20aziendale%20per%20il%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Attiva su WhatsApp</a>
-<a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
-</div>
-</div>
-
-<div class="after cta-row">
-<a class="btn" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20a%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Prenota il tuo tavolo a pranzo su WhatsApp</a>
-</div>
-</div></section>
-
-<section id="prenota"><div class="wrap">
+<section id="prenota" class="alt"><div class="wrap">
 <h2>Prenota un Tavolo</h2>
 <p class="lead">Compila i dettagli qui sotto: la tua richiesta arriva direttamente nel nostro gestionale di sala per una conferma rapida da Alice, Christian e la Ciurma.</p>
 <form class="book-card" id="bookingForm" novalidate>
@@ -458,6 +420,54 @@ footer .foot-logo img{width:100%;height:auto}
 <div class="book-ok" id="bookOk" role="status" aria-live="polite"></div>
 </form>
 </div></section>
+
+<section class="menu"><div class="wrap">
+<h2>Il Menù del Giorno</h2>
+<p>La nostra carta segue il ritmo del mare e della stagione. Consulta il menù digitale aggiornato in tempo reale con piatti del giorno, proposte di mare, classici abruzzesi, dolci della casa e carta dei vini.</p>
+<a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Apri il Menù Digitale Aggiornato →</a>
+</div></section>
+
+<section id="pranzo"><div class="wrap">
+<h2>Le Nostre Formule Pranzo</h2>
+<p class="lead">Ideali sia per chi lavora in zona (Val di Sangro, Fossacesia, Lanciano) e cerca un servizio rapido e puntuale, sia per chi vuole godersi un pranzo completo vista mare. Tutte le formule includono <strong>coperto, acqua e caffè</strong>.</p>
+<div class="cards">
+<article class="card"><h3>Pranzo Veloce: Antipasto + Primo</h3>
+<p>Antipasto del giorno + Primo piatto a scelta tra le proposte del giorno.</p>
+<p class="price">26 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="note">Ideale per una pausa pranzo gustosa e veloce senza rinunciare alla qualità.</p></article>
+<article class="card"><h3>Pranzo Veloce: Antipasto + Secondo</h3>
+<p>Antipasto del giorno + Secondo piatto di mare o terra.</p>
+<p class="price">29 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="note">Leggero, completo e servito con tempi calibrati per il rientro al lavoro.</p></article>
+<article class="card"><h3>Pranzo Completo</h3>
+<p>Antipasto + Primo piatto + Secondo piatto.</p>
+<p class="price">35 €<small>Acqua, coperto e caffè inclusi</small></p>
+<p class="note">L'esperienza completa di Alicetta Trattoria per gustare il meglio della cucina di mare e d'Abruzzo.</p></article>
+</div>
+
+<div class="corp" id="aziende">
+<div>
+<h3>Aziende Convenzionate</h3>
+<p>Tariffe dedicate per lavoratori e aziende convenzionate di Val di Sangro, Fossacesia e Lanciano: pause pranzo regolari, servizio puntuale e <strong>fatturazione elettronica immediata</strong> anche in self-service tramite QR code (Recivù) direttamente al tavolo.</p>
+<div class="corp-rates">
+<span>Antipasto + Primo: <strong>22 €</strong></span>
+<span>Antipasto + Secondo: <strong>25 €</strong></span>
+<span>Pranzo Completo: <strong>30 €</strong></span>
+</div>
+<div class="zone"><span>Val di Sangro</span><span>Fossacesia</span><span>Lanciano</span></div>
+</div>
+<div class="cta-row">
+<a class="btn wa" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20informazioni%20sulla%20convenzione%20aziendale%20per%20il%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Attiva su WhatsApp</a>
+<a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
+</div>
+</div>
+
+<div class="after cta-row">
+<a class="btn" href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo%20a%20pranzo"><svg class="f"><use href="#i-wa"/></svg>Prenota il tuo tavolo a pranzo su WhatsApp</a>
+</div>
+</div></section>
+
+
 
 <section id="dove" class="alt"><div class="wrap where">
 <div>
