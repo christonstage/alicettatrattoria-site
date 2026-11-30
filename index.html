@@ -506,7 +506,7 @@ footer .foot-logo img{width:100%;height:auto}
   /* Slider foto hero (locale + foto dei nostri clienti) */
   var s=document.getElementById('slider'),sl=s.querySelectorAll('.slide'),cnt=document.getElementById('slCnt'),i=0,t,x0=null;
   function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');if(cnt)cnt.textContent=(i+1)+' / '+sl.length;restart();}
-  function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},3600);}
+  function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},2600);}
   var sp=document.getElementById('slPrev'),sn=document.getElementById('slNext');
   if(sp)sp.onclick=function(){go(i-1);};
   if(sn)sn.onclick=function(){go(i+1);};
