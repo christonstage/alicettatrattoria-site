@@ -43,17 +43,16 @@ img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 
-/* Top nav bar compatta su singola riga con voci fucsia e tasto Carta Dinamica CBB */
+/* Top nav bar fucsia: 2 righe da 3 voci su mobile (zero tagli), 1 riga su desktop */
 .topnav{background:var(--ink);border-bottom:2px solid var(--fucsia);position:sticky;top:0;z-index:30}
-.topnav .wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 10px}
-.topnav .wrap::-webkit-scrollbar{display:none}
-.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s}
+.topnav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:6px 8px;padding:8px 10px}
+@media(min-width:680px){.topnav .wrap{display:flex;justify-content:center;gap:18px;min-height:44px;padding:6px 14px}}
+.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:4px 4px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s}
 .topnav a:hover,.topnav a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
-.topnav a.nav-menu{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
+.topnav a.nav-menu{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
 .topnav a.nav-menu svg{width:13px;height:13px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .topnav a.nav-menu:hover,.topnav a.nav-menu:focus-visible{background:var(--fucsia);color:#fff;border-color:var(--cyan);box-shadow:2px 2px 0 var(--cyan)}
 .topnav a.nav-menu:hover svg{stroke:#fff}
-@media(max-width:430px){.topnav .wrap{gap:8px;padding:6px 6px}.topnav a{font-size:10.5px;letter-spacing:.01em}.topnav a.nav-menu{padding:3px 7px}}
 
 /* Hero con logo geometrico grande e centrale */
 .hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--fucsia)}
@@ -100,15 +99,18 @@ h1.pop-title img{width:100%;height:auto;margin:0 auto;display:block}
 .btn.line{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
 .cta-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 
-/* Slider hero */
+/* Slider hero con foto locale + foto dei nostri clienti */
 .slider{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--coral);background:var(--ink);aspect-ratio:4/3;touch-action:pan-y;user-select:none}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
-.slide.on{opacity:1}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .75s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
 .slide img{width:100%;height:100%;object-fit:cover}
-.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:4px}
-.dots button{width:26px;height:26px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.6);border:2px solid var(--ink);transition:.2s}
-.dots button.on::before{background:var(--cyan);width:22px;border-radius:8px}
+.slide-cap{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:rgba(17,24,39,.84);backdrop-filter:blur(4px);color:#fff;padding:6px 10px;border-radius:10px;border:1.5px solid var(--cyan);line-height:1.25;text-align:left}
+.slide-tag{display:block;font-family:var(--font-display);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fucsia)}
+.slide-dish{display:block;font-size:12.5px;font-weight:700;color:#fff}
+.slide-nav{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(17,24,39,.82);border:1.5px solid var(--sky);border-radius:999px;padding:3px 6px}
+.slide-nav button{width:24px;height:24px;border-radius:50%;border:0;background:transparent;color:#fff;font-weight:800;font-size:15px;cursor:pointer;line-height:1}
+.slide-nav button:hover{background:var(--fucsia)}
+.slide-cnt{font-family:var(--font-display);font-size:11.5px;font-weight:700;color:var(--cyan);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 
 /* Riquadro compatto recensioni in alto (20 recensioni a slide automatica) */
 .rev-strip{background:var(--ink);color:#fff;border-bottom:4px solid var(--cyan);padding:16px 0}
@@ -270,14 +272,31 @@ footer .foot-logo img{width:100%;height:auto}
 </div>
 </div>
 
-<div class="slider" id="slider" aria-roledescription="carousel" aria-label="Foto del locale e dei piatti">
+<div class="slider" id="slider" aria-roledescription="carousel" aria-label="Foto del locale, dei piatti e dei nostri clienti">
 <div class="slide on"><img src="img/locale.webp" alt="Ingresso di Alicetta Trattoria sul lungomare di Fossacesia Marina, con insegna blu e dehors" width="1024" height="767" fetchpriority="high" style="object-position:50% 40%"></div>
+<div class="slide"><img src="img/ospiti/rigatoro-michele.webp" alt="Rigatoro con alici, mollica e olio al finocchietto, foto di Michele Stefanile" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Michele Stefanile</span><span class="slide-dish">Rigatoro con alici, mollica e olio al finocchietto</span></div></div>
 <div class="slide"><img src="img/antipasti-pesce.webp" alt="Antipasti di mare: alici marinate, alici gratinate e pesce fritto con salsa, su piatti bianchi" width="767" height="1024" loading="lazy" style="object-position:50% 55%"></div>
+<div class="slide"><img src="img/ospiti/polpette-granchio-nic.webp" alt="Polpette di granchio blu su salsa di zucchine e finocchietto, foto di Nic Alt" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Nic Alt</span><span class="slide-dish">Polpette di granchio blu su salsa di zucchine</span></div></div>
 <div class="slide"><img src="img/tagliolini-granchio.webp" alt="Tagliolini fatti in casa con granchio, in piatto bianco su tovaglia blu" width="506" height="900" loading="lazy" style="object-position:50% 72%"></div>
+<div class="slide"><img src="img/ospiti/cozze-gratinate-nic.webp" alt="Cozze gratinate con Gregoriano e ventricina, foto di Nic Alt" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Nic Alt</span><span class="slide-dish">Cozze gratinate con Gregoriano e ventricina</span></div></div>
+<div class="slide"><img src="img/ospiti/sgombro-alessandro.webp" alt="Sgombro arrosto con pomodorini e capperi, foto di Alessandro Toti" width="460" height="250" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Alessandro Toti</span><span class="slide-dish">Sgombro con pomodorini e capperi</span></div></div>
 <div class="slide"><img src="img/pane-casa.webp" alt="Pane fatto in casa appena sfornato, con crosta rustica infarinata, su griglia" width="506" height="900" loading="lazy" style="object-position:50% 45%"></div>
+<div class="slide"><img src="img/ospiti/vasocottura-alessandra.webp" alt="Zuppetta in vasocottura, foto di Alessandra Cappelletti" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Alessandra Cappelletti</span><span class="slide-dish">Zuppetta in vasocottura</span></div></div>
+<div class="slide"><img src="img/ospiti/alici-fritte-alessandra.webp" alt="Alici dorate e fritte con salsa alle erbe, foto di Alessandra Cappelletti" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Alessandra Cappelletti</span><span class="slide-dish">Alici dorate con salsa alle erbe</span></div></div>
 <div class="slide"><img src="img/carpaccio-vino.webp" alt="Carpaccio con funghi champignon e granella di senape, con calice di vino Margento" width="506" height="900" loading="lazy" style="object-position:50% 70%"></div>
+<div class="slide"><img src="img/ospiti/cozze-luca.webp" alt="Impepata di cozze, foto di Luca Tartaglia" width="460" height="601" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Luca Tartaglia</span><span class="slide-dish">Impepata di cozze</span></div></div>
+<div class="slide"><img src="img/ospiti/rigatoro-daniele.webp" alt="Rigatoro affumicato con alicette fresche, foto di Daniele Trusgnach" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Daniele Trusgnach</span><span class="slide-dish">Rigatoro affumicato con alicette fresche</span></div></div>
+<div class="slide"><img src="img/ospiti/maiale-nero-j8.webp" alt="Maiale Nero Peligno con verdure ripassate e chips fatte in casa, foto di J 8" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · J 8</span><span class="slide-dish">Maiale Nero Peligno con chips fatte in casa</span></div></div>
 <div class="slide"><img src="img/dolce-crema.webp" alt="Dolce della casa: crema al cucchiaio con scaglie di cioccolato fondente in coppe di vetro verde" width="1024" height="576" loading="lazy"></div>
-<div class="dots" id="dots"></div>
+<div class="slide"><img src="img/ospiti/pallotte-j8.webp" alt="Pallotte cacio e ova al sugo di pomodoro, foto di J 8" width="460" height="609" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · J 8</span><span class="slide-dish">Pallotte cacio e ova al sugo</span></div></div>
+<div class="slide"><img src="img/ospiti/rigatoro-alessandro.webp" alt="Rigatoro affumicato con alicette, foto di Alessandro Toti" width="460" height="457" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Alessandro Toti</span><span class="slide-dish">Rigatoro affumicato con alicette</span></div></div>
+<div class="slide"><img src="img/ospiti/cozze-alessandra.webp" alt="Cozze gratinate, foto di Alessandra Cappelletti" width="460" height="340" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · Alessandra Cappelletti</span><span class="slide-dish">Cozze gratinate</span></div></div>
+<div class="slide"><img src="img/ospiti/nero-peligno-j8.webp" alt="Azienda Agricola Nero Peligno - Il Maiale Nero d'Abruzzo, foto di J 8" width="460" height="561" loading="lazy"><div class="slide-cap"><span class="slide-tag">Foto dei nostri clienti · J 8</span><span class="slide-dish">Nero Peligno — Il Maiale Nero d'Abruzzo</span></div></div>
+<div class="slide-nav">
+<button type="button" id="slPrev" aria-label="Foto precedente">‹</button>
+<span class="slide-cnt" id="slCnt">1 / 19</span>
+<button type="button" id="slNext" aria-label="Foto successiva">›</button>
+</div>
 </div>
 </div>
 </div>
@@ -322,27 +341,6 @@ footer .foot-logo img{width:100%;height:auto}
 <h2>Il Menù del Giorno</h2>
 <p>La nostra carta segue il ritmo del mare e della stagione. Consulta il menù digitale aggiornato in tempo reale con piatti del giorno, proposte di mare, classici abruzzesi, dolci della casa e carta dei vini.</p>
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Apri il Menù Digitale Aggiornato →</a>
-</div></section>
-
-<section id="galleria"><div class="wrap">
-<h2>Scattate dai Nostri Ospiti</h2>
-<p class="lead">I piatti raccontati direttamente dagli scatti veri dei nostri clienti su Google Maps — senza filtri da studio, solo la nostra cucina al tavolo.</p>
-<div class="guests-grid">
-<figure class="guest-card"><img src="img/ospiti/rigatoro-michele.webp" alt="Rigatoro con alici, mollica e olio al finocchietto, foto di Michele Stefanile" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Rigatoro con alici, mollica e olio al finocchietto</span><span class="guest-by">Foto di Michele Stefanile</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/polpette-granchio-nic.webp" alt="Polpette di granchio blu su salsa di zucchine e finocchietto, foto di Nic Alt" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Polpette di granchio blu su salsa di zucchine e finocchietto</span><span class="guest-by">Foto di Nic Alt</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/cozze-gratinate-nic.webp" alt="Cozze gratinate con Gregoriano e ventricina, foto di Nic Alt" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Cozze gratinate con Gregoriano e ventricina</span><span class="guest-by">Foto di Nic Alt</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/sgombro-alessandro.webp" alt="Sgombro arrosto con pomodorini e capperi, foto di Alessandro Toti" width="460" height="250" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Sgombro con pomodorini e capperi</span><span class="guest-by">Foto di Alessandro Toti</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/rigatoro-alessandro.webp" alt="Rigatoro affumicato con alicette e mollica croccante, foto di Alessandro Toti" width="460" height="457" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Rigatoro affumicato con alicette</span><span class="guest-by">Foto di Alessandro Toti</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/cozze-luca.webp" alt="Impepata di cozze con limone e vino rosato, foto di Luca Tartaglia" width="460" height="601" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Impepata di cozze</span><span class="guest-by">Foto di Luca Tartaglia</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/rigatoro-daniele.webp" alt="Rigatoro affumicato con alicette fresche, foto di Daniele Trusgnach" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Rigatoro affumicato con alicette fresche</span><span class="guest-by">Foto di Daniele Trusgnach</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/maiale-nero-j8.webp" alt="Maiale Nero Peligno con verdure ripassate e chips fatte in casa, foto di J 8" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Maiale Nero Peligno con chips fatte in casa</span><span class="guest-by">Foto di J 8</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/pallotte-j8.webp" alt="Pallotte cacio e ova al sugo di pomodoro, foto di J 8" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Pallotte cacio e ova al sugo</span><span class="guest-by">Foto di J 8</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/vasocottura-alessandra.webp" alt="Piatto in vasocottura con olio extravergine, foto di Alessandra Cappelletti" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Zuppetta in vasocottura</span><span class="guest-by">Foto di Alessandra Cappelletti</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/alici-fritte-alessandra.webp" alt="Alici dorate e fritte con salsa alle erbe, foto di Alessandra Cappelletti" width="460" height="609" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Alici dorate con salsa alle erbe</span><span class="guest-by">Foto di Alessandra Cappelletti</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/cozze-alessandra.webp" alt="Cozze gratinate con ventricina, foto di Alessandra Cappelletti" width="460" height="340" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Cozze gratinate</span><span class="guest-by">Foto di Alessandra Cappelletti</span></figcaption></figure>
-<figure class="guest-card"><img src="img/ospiti/nero-peligno-j8.webp" alt="Azienda Agricola Nero Peligno - Il Maiale Nero d'Abruzzo, foto di J 8" width="460" height="561" loading="lazy"><figcaption class="guest-cap"><span class="guest-dish">Nero Peligno — Il Maiale Nero d'Abruzzo</span><span class="guest-by">Foto di J 8</span></figcaption></figure>
-</div>
-<p class="guests-hint">← Scorri per vedere tutti i piatti →</p>
 </div></section>
 
 <section id="pranzo" class="alt"><div class="wrap">
@@ -495,15 +493,17 @@ footer .foot-logo img{width:100%;height:auto}
 
 <script>
 (function(){
-  /* Slider foto hero */
-  var s=document.getElementById('slider'),sl=s.querySelectorAll('.slide'),d=document.getElementById('dots'),i=0,t,x0=null;
-  sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.onclick=function(){go(k);};d.appendChild(b);});
-  var bs=d.children;
-  function go(n){sl[i].classList.remove('on');bs[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');bs[i].classList.add('on');restart();}
-  function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},3800);}
+  /* Slider foto hero (locale + foto dei nostri clienti) */
+  var s=document.getElementById('slider'),sl=s.querySelectorAll('.slide'),cnt=document.getElementById('slCnt'),i=0,t,x0=null;
+  function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');if(cnt)cnt.textContent=(i+1)+' / '+sl.length;restart();}
+  function restart(){clearInterval(t);t=setInterval(function(){go(i+1);},3600);}
+  var sp=document.getElementById('slPrev'),sn=document.getElementById('slNext');
+  if(sp)sp.onclick=function(){go(i-1);};
+  if(sn)sn.onclick=function(){go(i+1);};
   s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
-  bs[0].classList.add('on');restart();
+  if(cnt)cnt.textContent='1 / '+sl.length;
+  restart();
 
   /* Slider recensioni Google reali */
   var revs=[
