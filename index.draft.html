@@ -63,16 +63,19 @@ a{color:inherit}
 .brand-frame img{width:100%;height:auto;display:block}
 
 /* Pulsante musica flottante compatto */
-.music-btn{position:fixed;right:12px;bottom:62px;z-index:45;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:2px solid var(--cyan);background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.03em;cursor:pointer;box-shadow:3px 3px 0 var(--fucsia);transition:transform .12s,background .15s}
+.music-btn{position:fixed;right:12px;bottom:62px;z-index:45;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;border:2px solid var(--cyan);background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.03em;cursor:pointer;box-shadow:3px 3px 0 var(--fucsia);transition:transform .12s,background .15s}
 .music-btn:hover{transform:translate(-1px,-1px)}
 .music-btn.playing{background:var(--fucsia);border-color:#fff;box-shadow:3px 3px 0 var(--cyan)}
+.music-cover{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--cyan);flex:none}
+.music-btn.playing .music-cover{border-color:#fff;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;width:12px}
 .eq i{display:block;width:2.5px;background:var(--cyan);border-radius:2px;height:4px}
 .music-btn.playing .eq i{background:#fff;animation:eqb .7s ease-in-out infinite alternate}
 .music-btn.playing .eq i:nth-child(2){animation-delay:.2s}
 .music-btn.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eqb{from{height:3px}to{height:12px}}
-@media(min-width:860px){.music-btn{bottom:18px;right:18px;padding:8px 14px;font-size:13px}}
+@media(min-width:860px){.music-btn{bottom:18px;right:18px;padding:6px 13px 6px 6px;font-size:13px}.music-cover{width:26px;height:26px}}
 
 .hero-grid{display:grid;gap:24px;padding:10px 0 36px;align-items:center}
 @media(min-width:880px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:16px 0 46px;gap:32px}}
@@ -335,11 +338,12 @@ footer .foot-logo img{width:100%;height:auto}
 <p>Alicetta Trattoria — Cadima S.n.c. di Alice Di Mascio e Christian Carafa • Via Lungomare 145, Fossacesia Marina (CH).</p>
 </div></footer>
 
-<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Attiva o metti in pausa la musica">
+<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Attiva o metti in pausa la musica: Kusameze - La mia Star">
+<img class="music-cover" src="img/cover-kusameze.webp" alt="Kusameze - La mia Star" width="24" height="24">
 <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
 <span id="musicLbl">Musica</span>
 </button>
-<audio id="bgAudio" src="audio/la-mia-star.mp3" autoplay loop preload="auto" playsinline></audio>
+<audio id="bgAudio" src="audio/la-mia-star.mp3?v=2" autoplay loop preload="auto" playsinline></audio>
 
 <nav class="bar" aria-label="Azioni rapide">
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Menù</a>
@@ -394,9 +398,9 @@ footer .foot-logo img{width:100%;height:auto}
   rs.addEventListener('touchend',startR,{passive:true});
   showR(0);startR();
 
-  /* Musica di sottofondo: "La mia Star" (0:00 -> 1:13) in loop con autoplay + fallback primo tocco/scroll */
+  /* Musica di sottofondo: "La mia Star" (0:01 -> 1:13) in loop con autoplay + fallback primo tocco */
   var bgAudio=document.getElementById('bgAudio'),mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),userPaused=false,unlocked=false;
-  var unlockEvs=['pointerdown','touchstart','click','scroll','keydown'];
+  var unlockEvs=['touchend','pointerup','click','pointerdown','keydown'];
   function setUI(on){
     mBtn.classList.toggle('playing',on);
     mBtn.setAttribute('aria-pressed',on?'true':'false');
@@ -405,7 +409,7 @@ footer .foot-logo img{width:100%;height:auto}
   function removeUnlock(){
     if(unlocked)return;
     unlocked=true;
-    unlockEvs.forEach(function(ev){window.removeEventListener(ev,onFirstInteract);});
+    unlockEvs.forEach(function(ev){document.removeEventListener(ev,onFirstInteract,true);});
   }
   function tryPlay(){
     if(userPaused)return;
@@ -422,7 +426,7 @@ footer .foot-logo img{width:100%;height:auto}
   }
   bgAudio.addEventListener('play',function(){setUI(true);removeUnlock();});
   bgAudio.addEventListener('pause',function(){setUI(false);});
-  unlockEvs.forEach(function(ev){window.addEventListener(ev,onFirstInteract,{passive:true});});
+  unlockEvs.forEach(function(ev){document.addEventListener(ev,onFirstInteract,true);});
   tryPlay();
   mBtn.addEventListener('click',function(){
     if(bgAudio.paused){
