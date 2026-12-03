@@ -519,7 +519,7 @@ footer a{color:var(--cyan);text-decoration:underline}
 <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
 <span id="musicLbl">Musica</span>
 </button>
-<audio id="bgAudio" src="audio/la-mia-star.mp3?v=2" autoplay loop preload="auto" playsinline></audio>
+<audio id="bgAudio" src="audio/la-mia-star.mp3?v=2" autoplay preload="auto" playsinline></audio>
 
 <nav class="bar" aria-label="Azioni rapide">
 <a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Menù</a>
@@ -582,7 +582,7 @@ footer a{color:var(--cyan);text-decoration:underline}
     els.forEach(function(el){io.observe(el);});
   }
 
-  /* Musica di sottofondo: "La mia Star" (0:01 -> 1:13) in loop con autoplay + fallback primo tocco */
+  /* Musica di sottofondo: "La mia Star" (0:01 -> 1:13) una sola volta con autoplay + fallback primo tocco */
   var bgAudio=document.getElementById('bgAudio'),mBtn=document.getElementById('musicBtn'),mLbl=document.getElementById('musicLbl'),userPaused=false,unlocked=false;
   var unlockEvs=['touchend','pointerup','click','pointerdown','keydown'];
   function setUI(on){
@@ -610,6 +610,7 @@ footer a{color:var(--cyan);text-decoration:underline}
   }
   bgAudio.addEventListener('play',function(){setUI(true);removeUnlock();});
   bgAudio.addEventListener('pause',function(){setUI(false);});
+  bgAudio.addEventListener('ended',function(){setUI(false);});
   unlockEvs.forEach(function(ev){document.addEventListener(ev,onFirstInteract,true);});
   tryPlay();
   mBtn.addEventListener('click',function(){
@@ -717,6 +718,7 @@ footer a{color:var(--cyan);text-decoration:underline}
       if(note)waLines.push('• Note: '+note);
       var waUrl='https://wa.me/393793969666?text='+encodeURIComponent(waLines.join('\n'));
       bBtn.disabled=true;bBtn.textContent='Invio in corso...';
+      var errCode='RETE';
       try{
         var ctrl=new AbortController();
         var to=setTimeout(function(){ctrl.abort();},8000);
@@ -728,6 +730,7 @@ footer a{color:var(--cyan);text-decoration:underline}
         });
         clearTimeout(to);
         var data=await resp.json().catch(function(){return {};});
+        errCode='HTTP '+resp.status+((data&&(data.error||data.code))?' '+String(data.error||data.code).slice(0,60):'');
         if(resp.ok&&data&&data.ok){
           var st=document.createElement('strong');
           st.textContent='Prenotazione ricevuta!';
@@ -754,7 +757,7 @@ footer a{color:var(--cyan);text-decoration:underline}
           restoreBtn();
           return;
         }
-      }catch(err){}
+      }catch(err){if(err&&err.name==='AbortError')errCode='TIMEOUT';}
       restoreBtn();
       bOk.classList.add('warn');
       var stWarn=document.createElement('strong');
@@ -762,6 +765,10 @@ footer a{color:var(--cyan);text-decoration:underline}
       bOk.appendChild(stWarn);
       bOk.appendChild(document.createElement('br'));
       bOk.appendChild(document.createTextNode('Puoi inviarla subito con un tocco: il messaggio è già compilato con i tuoi dati.'));
+      var codeLine=document.createElement('div');
+      codeLine.style.cssText='font-size:.75rem;opacity:.7;margin-top:6px';
+      codeLine.textContent='Codice: '+errCode;
+      bOk.appendChild(codeLine);
       var rowWarn=document.createElement('div');
       rowWarn.className='cta-row';
       var waBtn=document.createElement('a');
