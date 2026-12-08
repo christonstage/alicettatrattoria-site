@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota un tavolo — Alicetta Trattoria, Fossacesia Marina</title>
+<meta name="description" content="Prenota un tavolo da Alicetta Trattoria a Fossacesia Marina, Via Lungomare 145. Richiesta diretta, conferma rapida. Info +39 379 396 9666.">
+<link rel="canonical" href="https://alicettatrattoria.it/prenota/">
+<meta property="og:title" content="Prenota un tavolo — Alicetta Trattoria">
+<meta property="og:description" content="Richiesta diretta di prenotazione, conferma rapida dallo staff.">
+<meta property="og:image" content="https://alicettatrattoria.it/img/locale.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#223547">
+<link rel="icon" href="../img/logo-geometrico.webp" type="image/webp">
+<link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#E66254;
+  --coral-d:#C4442F;
+  --navy:#223547;
+  --ink:#111827;
+  --cyan:#22D3EE;
+  --fucsia:#FF2A85;
+  --fucsia-d:#E91E8C;
+  --sky:#7CC5DC;
+  --cream:#F7EFE4;
+  --sand:#EBDDCB;
+  --tx:#1b2937;
+  --font-pop:"Bungee","Space Grotesk",system-ui,sans-serif;
+  --font-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--tx);background:var(--cream);line-height:1.55;font-size:16px;padding-bottom:66px}
+@media(min-width:860px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* Top nav bar fucsia + tasto PRENOTA in alto a destra (font Bungee, più grande) */
+.topnav{background:var(--ink);border-bottom:2px solid var(--fucsia);position:sticky;top:0;z-index:30}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px}
+.nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:4px 6px;flex:1}
+@media(min-width:860px){.topnav .wrap{padding:8px 18px;gap:18px}.nav-links{display:flex;align-items:center;justify-content:space-between;max-width:720px;gap:18px}}
+.topnav a{font-family:var(--font-display);color:var(--fucsia);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;padding:3px 2px;border-bottom:2px solid transparent;text-shadow:1px 1px 0 #090d16;transition:color .15s,border-color .15s,transform .12s}
+.topnav a:hover,.topnav a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.topnav a.nav-menu{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;border:1.5px solid var(--cyan);background:rgba(34,211,238,.12);color:var(--fucsia);box-shadow:2px 2px 0 var(--fucsia-d)}
+.topnav a.nav-menu svg{width:13px;height:13px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topnav a.nav-menu:hover,.topnav a.nav-menu:focus-visible{background:var(--fucsia);color:#fff;border-color:var(--cyan);box-shadow:2px 2px 0 var(--cyan)}
+.topnav a.nav-menu:hover svg{stroke:#fff}
+.topnav a.nav-book{flex:none;font-family:var(--font-pop);font-size:14px;font-weight:400;letter-spacing:.05em;color:#fff;background:var(--fucsia);border:2px solid var(--cyan);border-radius:10px;padding:8px 12px;line-height:1;box-shadow:3px 3px 0 var(--cyan);text-shadow:1px 1px 0 var(--ink);border-bottom-width:2px}
+.topnav a.nav-book:hover,.topnav a.nav-book:focus-visible{background:#ff4da0;color:#fff;border-color:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--cyan)}
+@media(min-width:860px){.topnav a{font-size:13.5px}.topnav a.nav-book{font-size:16px;padding:9px 16px}}
+section[id]{scroll-margin-top:76px}
+
+/* Hero con logo geometrico grande e centrale */
+.hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--fucsia)}
+.hero-brand{padding:24px 0 12px;text-align:center}
+.brand-frame{display:inline-block;background:#5c7f98;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--coral);width:min(380px,90vw);padding:0}
+.brand-frame img{width:100%;height:auto;display:block}
+
+/* Pulsante musica flottante compatto */
+.music-btn{position:fixed;right:12px;bottom:62px;z-index:45;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;border:2px solid var(--cyan);background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.03em;cursor:pointer;box-shadow:3px 3px 0 var(--fucsia);transition:transform .12s,background .15s}
+.music-btn:hover{transform:translate(-1px,-1px)}
+.music-btn.playing{background:var(--fucsia);border-color:#fff;box-shadow:3px 3px 0 var(--cyan)}
+.music-cover{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--cyan);flex:none}
+.music-btn.playing .music-cover{border-color:#fff;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;width:12px}
+.eq i{display:block;width:2.5px;background:var(--cyan);border-radius:2px;height:4px}
+.music-btn.playing .eq i{background:#fff;animation:eqb .7s ease-in-out infinite alternate}
+.music-btn.playing .eq i:nth-child(2){animation-delay:.2s}
+.music-btn.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eqb{from{height:3px}to{height:12px}}
+@media(min-width:860px){.music-btn{bottom:18px;right:18px;padding:6px 13px 6px 6px;font-size:13px}.music-cover{width:26px;height:26px}}
+
+.hero-grid{display:grid;gap:24px;padding:10px 0 36px;align-items:center}
+@media(min-width:880px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:16px 0 46px;gap:32px}}
+.hero-copy{text-align:center}
+.hero-copy p{font-size:16px;color:#e8eef4;margin:0 auto 20px;max-width:560px}
+.hero-copy .cta-row{justify-content:center}
+
+.badge{display:inline-block;background:var(--sky);color:var(--ink);font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:14px;border:2px solid var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+h1.pop-title{margin:0 auto 14px;max-width:min(210px,46vw);text-align:center}
+h1.pop-title img{width:100%;height:auto;margin:0 auto;display:block}
+
+/* Pulsanti compatti e affiancati */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;font-family:var(--font-display);font-weight:700;font-size:13.5px;text-decoration:none;line-height:1.1;white-space:nowrap;border:2px solid var(--ink);background:var(--coral);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.btn svg.f{fill:currentColor;stroke:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.wa{background:#fff;color:var(--ink)}
+.btn.gg{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.btn.gg svg{stroke:var(--navy);fill:#FBBF24}
+.btn.gg:hover{box-shadow:4px 4px 0 var(--navy)}
+.btn.tel{background:var(--cyan);color:var(--ink)}
+.btn.cbb{background:var(--ink);color:#fff;border-color:var(--cyan);box-shadow:3px 3px 0 var(--fucsia)}
+.btn.cbb svg{stroke:var(--cyan)}
+.btn.cbb:hover{box-shadow:4px 4px 0 var(--fucsia)}
+.btn.line{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.cta-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+
+/* Slider hero con foto locale + foto dei nostri clienti */
+.slider{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--coral);background:var(--ink);aspect-ratio:4/3;touch-action:pan-y;user-select:none}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-cap{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:rgba(17,24,39,.84);backdrop-filter:blur(4px);color:#fff;padding:6px 10px;border-radius:10px;border:1.5px solid var(--cyan);line-height:1.25;text-align:left}
+.slide-tag{display:block;font-family:var(--font-display);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fucsia)}
+.slide-dish{display:block;font-size:12.5px;font-weight:700;color:#fff}
+.slide-nav{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(17,24,39,.82);border:1.5px solid var(--sky);border-radius:999px;padding:3px 6px}
+.slide-nav button{width:24px;height:24px;border-radius:50%;border:0;background:transparent;color:#fff;font-weight:800;font-size:15px;cursor:pointer;line-height:1}
+.slide-nav button:hover{background:var(--fucsia)}
+.slide-cnt{font-family:var(--font-display);font-size:11.5px;font-weight:700;color:var(--cyan);min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Riquadro compatto recensioni in alto (20 recensioni a slide automatica) */
+.rev-strip{background:var(--ink);color:#fff;border-bottom:4px solid var(--cyan);padding:16px 0}
+.rev-box{display:grid;gap:12px;align-items:center}
+@media(min-width:860px){.rev-box{grid-template-columns:auto 1fr auto;gap:20px}}
+.rev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rev-score{background:var(--navy);border:2px solid var(--cyan);border-radius:10px;padding:6px 12px;font-size:13.5px;line-height:1.25}
+.rev-score strong{color:var(--cyan);font-size:15px}
+.rev-score .stars{color:#FBBF24;letter-spacing:1px;margin-right:4px}
+.rev-stage{position:relative;background:var(--navy);border:2px solid rgba(124,197,220,.45);border-radius:12px;padding:12px 14px;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rev-body{flex:1;min-width:0}
+.rev-quote{font-size:14px;color:#f1f5f9;line-height:1.4;margin-bottom:4px}
+.rev-meta{font-size:12.5px;color:var(--sky);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-meta .stars{color:#FBBF24;letter-spacing:1px}
+.rev-ctrl{display:flex;align-items:center;gap:6px;flex:none}
+.rev-ctrl button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--sky);background:var(--ink);color:#fff;font-weight:800;cursor:pointer;line-height:1}
+.rev-ctrl button:hover{background:var(--fucsia);border-color:var(--fucsia)}
+.rev-count{font-size:11.5px;color:#cbd5e1;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Sezioni */
+section{padding:52px 0}
+section.alt{background:var(--sand)}
+h2{font-family:var(--font-display);font-size:clamp(24px,4.5vw,34px);color:var(--navy);line-height:1.15;margin-bottom:14px;text-transform:uppercase;letter-spacing:-.02em;font-weight:700;text-shadow:1px 1px 0 rgba(255,255,255,.7),2px 2px 0 rgba(34,53,71,.22)}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--fucsia);margin-top:10px;border-radius:3px}
+.lead{max-width:760px;margin-bottom:24px}
+
+.about{display:grid;gap:26px}
+@media(min-width:860px){.about{grid-template-columns:1.15fr .85fr;align-items:center}}
+.about .cta-row{margin-top:18px}
+.about img{border-radius:16px;max-height:460px;object-fit:cover;width:100%;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--cyan)}
+
+.menu{background:var(--ink);color:#fff;text-align:center;border-top:5px solid var(--coral)}
+.menu h2{color:#fff;text-shadow:1px 1px 0 #090d16,2px 2px 0 var(--coral-d)}
+.menu h2::after{margin:10px auto 0;background:var(--cyan)}
+.menu p{max-width:680px;margin:0 auto 22px;color:#dbe3ec}
+
+/* Galleria Scattate dai Nostri Ospiti */
+.guests-grid{display:grid;gap:14px;grid-auto-flow:column;grid-auto-columns:72vw;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:thin}
+@media(min-width:680px){.guests-grid{grid-auto-flow:row;grid-auto-columns:unset;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));overflow-x:visible;padding:0}}
+.guest-card{scroll-snap-align:start;background:#fff;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--navy);display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.guest-card:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--fucsia)}}
+.guest-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:2px solid var(--ink)}
+.guest-cap{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.guest-dish{font-family:var(--font-display);font-weight:700;font-size:13.5px;color:var(--navy);line-height:1.25}
+.guest-by{font-size:12px;font-weight:700;color:var(--fucsia-d)}
+.guests-hint{font-size:12.5px;color:#475569;margin-top:4px}
+@media(min-width:680px){.guests-hint{display:none}}
+
+/* Card Formule Pranzo */
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--coral)}
+.card h3{font-family:var(--font-display);color:var(--navy);font-size:19px;line-height:1.25}
+.price{font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--coral-d);line-height:1;text-shadow:1px 1px 0 var(--sand),2px 2px 0 rgba(17,24,39,.18)}
+.price small{display:block;font-family:var(--font-body);font-size:13px;font-weight:700;color:#445;margin-top:5px;text-shadow:none}
+.note{font-size:14.5px;color:#3b4654}
+
+/* Box Aziende Convenzionate */
+.corp{margin-top:26px;display:grid;gap:16px;background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--fucsia)}
+@media(min-width:860px){.corp{grid-template-columns:1.45fr 1fr;align-items:center;padding:26px}}
+.corp h3{font-family:var(--font-display);font-size:22px;text-transform:uppercase;color:var(--cyan);line-height:1.2;margin-bottom:6px;text-shadow:1px 1px 0 var(--ink),2px 2px 0 #090d16}
+.corp p{color:#e8eef4;font-size:15px}
+.corp-rates{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.corp-rates span{background:var(--ink);border:1.5px solid var(--cyan);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px}
+.corp-rates strong{color:var(--fucsia)}
+.corp .zone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.corp .zone span{background:var(--fucsia-d);color:#fff;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:6px}
+.after{margin-top:22px}
+
+/* Form Prenota un Tavolo (collegato a CBB Worker + fallback WhatsApp) */
+.book-card{background:var(--navy);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--cyan);max-width:780px;transition:transform .2s ease,box-shadow .2s ease}
+@media(min-width:720px){.book-card{padding:30px}}
+.book-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:600px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+.book-grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:var(--font-display);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sky)}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--font-body);font-size:15px;font-weight:600;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+.field textarea{resize:vertical;min-height:68px}
+.field select option[disabled]{color:#94a3b8}
+.book-check{margin-top:16px;display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#e8eef4;line-height:1.45;cursor:pointer}
+.book-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan);flex:none;cursor:pointer}
+.book-check a{color:var(--cyan);text-decoration:underline;font-weight:700}
+.book-msg{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;background:#3b1d0a;border:2px solid #fb923c;color:#ffedd5;font-size:14px;font-weight:600;line-height:1.45}
+.book-msg.show{display:block;animation:popIn .25s ease both}
+.book-msg a{color:#fed7aa;text-decoration:underline;font-weight:700}
+.book-foot{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.book-hint{font-size:13px;color:#cbd5e1}
+.book-hp{position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;width:0}
+.book-ok{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:#0f2922;border:2px solid #34d399;color:#ecfdf5;font-size:14.5px;line-height:1.5}
+.book-ok.show{display:block;animation:popIn .3s ease both}
+.book-ok strong{color:#6ee7b7}
+.book-ok.warn{background:#3b1d0a;border-color:#fb923c;color:#fff7ed}
+.book-ok.warn strong{color:#fdba74}
+.book-ok .cta-row{margin-top:12px}
+.btn.wa-big{padding:12px 20px;font-size:15px;background:#25D366;color:#0b141a;border-color:var(--ink)}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+
+/* Micro-animazioni fluide allo scroll e hover */
+.card,.corp,.rev-stage,.brand-frame,.slider,.about img,.where img{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){
+  .card:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--fucsia)}
+  .corp:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--cyan)}
+  .brand-frame:hover{transform:translateY(-2px);box-shadow:8px 8px 0 var(--coral)}
+}
+.rev-quote,.rev-meta{transition:opacity .28s ease,transform .28s ease}
+.rev-stage.fading .rev-quote,.rev-stage.fading .rev-meta{opacity:0;transform:translateY(4px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@keyframes popIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.corp,.brand-frame{transition:none}}
+
+/* Dove siamo */
+.where{display:grid;gap:26px}
+@media(min-width:860px){.where{grid-template-columns:1fr 1fr;align-items:center}}
+.where img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--coral)}
+.where .cta-row{margin-top:18px}
+
+/* Footer */
+footer{background:var(--ink);color:#d5dde6;padding:34px 0;font-size:14px;text-align:center;border-top:5px solid var(--fucsia)}
+footer .foot-logo{display:inline-block;background:var(--sky);border:2px solid var(--coral);border-radius:12px;overflow:hidden;width:180px;margin:0 auto 14px}
+footer .foot-logo img{width:100%;height:auto}
+footer p+p{margin-top:8px;font-size:12.5px;color:#aebac8}
+footer a{color:var(--cyan);text-decoration:underline}
+
+/* Barra fissa mobile compatta */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px 10px;background:var(--navy);border-top:2px solid var(--coral)}
+.bar .btn{padding:8px 6px;font-size:13px;gap:5px;box-shadow:2px 2px 0 var(--ink);border-radius:9px}
+.bar .btn svg{width:15px;height:15px}
+@media(min-width:860px){.bar{display:none}}
+</style>
+
+<style>
+.pk-top{background:var(--navy);padding:12px 16px}
+.pk-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pk-top a{color:#fff;text-decoration:none;font-weight:700}
+.pk-top .pk-home{font-family:var(--font-display);font-size:1.05rem}
+.pk-top .pk-tel{background:var(--fucsia);padding:8px 14px;border-radius:999px;font-size:.95rem}
+.pk-alt{margin:18px 0 0;text-align:center;font-weight:600}
+.pk-alt a{color:var(--navy)}
+body{padding-bottom:84px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M8 3v18M18 21V3c-2.5 1.5-4 4.5-4 8v2h4"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path class="f" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.4-2.9-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.1 1.6-1.1 2.5.1 1 .5 1.9 1 2.6 1.1 1.6 2.5 2.8 4.3 3.5 1.3.5 1.8.6 2.5.5.7-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+</svg>
+<div class="pk-top"><div class="wrap">
+<a class="pk-home" href="../">&larr; Alicetta Trattoria</a>
+<a class="pk-tel" href="tel:+393793969666">Chiama +39 379 396 9666</a>
+</div></div>
+
+<main>
+<section id="prenota" class="alt"><div class="wrap">
+<h2>Prenota un Tavolo</h2>
+<p class="lead">Compila i dettagli qui sotto: la tua richiesta arriva direttamente nel nostro gestionale di sala per una conferma rapida da Alice, Christian e la Ciurma.</p>
+<form class="book-card" id="bookingForm" novalidate>
+<input class="book-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="book-grid">
+<div class="field">
+<label for="bName">Nome e Cognome *</label>
+<input id="bName" name="name" type="text" placeholder="Es. Marco Rossi" required autocomplete="name">
+</div>
+<div class="field">
+<label for="bPhone">Telefono *</label>
+<input id="bPhone" name="phone" type="tel" placeholder="Es. 333 1234567" required autocomplete="tel">
+</div>
+<div class="field">
+<label for="bDate">Data *</label>
+<input id="bDate" name="date" type="date" required>
+</div>
+<div class="field">
+<label for="bTime">Orario *</label>
+<select id="bTime" name="time" required>
+<optgroup label="Pranzo">
+<option value="12:00">12:00</option>
+<option value="12:30">12:30</option>
+<option value="13:00" selected>13:00</option>
+<option value="13:30">13:30</option>
+<option value="14:00">14:00</option>
+<option value="14:30">14:30</option>
+</optgroup>
+<optgroup label="Cena">
+<option value="19:30">19:30</option>
+<option value="20:00">20:00</option>
+<option value="20:30">20:30</option>
+<option value="21:00">21:00</option>
+<option value="21:30">21:30</option>
+<option value="22:00">22:00</option>
+</optgroup>
+</select>
+</div>
+<div class="field">
+<label for="bCovers">Persone *</label>
+<select id="bCovers" name="covers" required>
+<option value="1">1 persona</option>
+<option value="2" selected>2 persone</option>
+<option value="3">3 persone</option>
+<option value="4">4 persone</option>
+<option value="5">5 persone</option>
+<option value="6">6 persone</option>
+<option value="7">7 persone</option>
+<option value="8">8 persone</option>
+<option value="9">9 persone</option>
+<option value="10">10 persone</option>
+<option value="12">Più di 10 persone</option>
+</select>
+</div>
+<div class="field">
+<label for="bRoom">Preferenza tavolo</label>
+<select id="bRoom" name="room">
+<option value="Indifferente">Indifferente</option>
+<option value="Sala interna">Sala interna</option>
+<option value="Dehors esterno">Dehors esterno</option>
+</select>
+</div>
+<div class="field full">
+<label for="bNote">Note, allergie o formula pranzo</label>
+<textarea id="bNote" name="note" placeholder="Es. allergie, seggiolone, formula pranzo veloce, azienda convenzionata..."></textarea>
+</div>
+</div>
+<div class="book-msg" id="timeTodayMsg" role="status" aria-live="polite"></div>
+<label class="book-check" for="bPrivacy">
+<input id="bPrivacy" name="privacy" type="checkbox" required>
+<span>Ho letto l'<a href="../privacy.html" target="_blank" rel="noopener">informativa privacy</a> *</span>
+</label>
+<div class="book-msg" id="bookErr" role="alert" aria-live="polite"></div>
+<div class="book-foot">
+<button type="submit" class="btn" id="bookSubmit"><svg class="f"><use href="#i-wa"/></svg>Prenota Ora</button>
+<span class="book-hint" id="bookHint">Prenotazione diretta · Info +39 379 396 9666</span>
+</div>
+<div class="book-ok" id="bookOk" role="status" aria-live="polite"></div>
+</form>
+</div></section>
+<p class="pk-alt wrap">Preferisci scrivere? <a href="https://wa.me/393793969666?text=Buongiorno%2C%20vorrei%20prenotare%20un%20tavolo">Prenota su WhatsApp</a> · <a href="../">Torna al sito</a></p>
+</main>
+
+<footer><div class="wrap">
+<p>Alicetta Trattoria — Cadima S.n.c. di Alice Di Mascio e Christian Carafa • Via Lungomare 145, Fossacesia Marina (CH).</p>
+<p>CADIMA S.N.C. di Carafa Christian e Di Mascio Alice · Sede legale Via Marina 25, 66026 Ortona (CH) · P.IVA 02446950699 · PEC cadimasnc@legalmail.it · <a href="../privacy.html">Informativa privacy</a></p>
+</div></footer>
+
+<nav class="bar" aria-label="Azioni rapide">
+<a class="btn" href="https://christonstage.github.io/Tables-Manager/menu.html"><svg><use href="#i-menu"/></svg>Menù</a>
+<a class="btn wa" href="https://wa.me/393793969666"><svg class="f"><use href="#i-wa"/></svg>WhatsApp</a>
+<a class="btn tel" href="tel:+393793969666"><svg><use href="#i-tel"/></svg>Chiama</a>
+</nav>
+
+<script>
+(function(){
+  /* Booking diretto CBB Worker (POST /api/booking) + riserva WhatsApp affidabile, orari oggi +30m e validazione sicura */
+  var BOOKING_ENDPOINT='https://alicetta-ai-proxy.overunitmachine.workers.dev/api/booking';
+  var bf=document.getElementById('bookingForm'),bd=document.getElementById('bDate'),bTime=document.getElementById('bTime'),bPriv=document.getElementById('bPrivacy'),bBtn=document.getElementById('bookSubmit'),bOk=document.getElementById('bookOk'),bErr=document.getElementById('bookErr'),tMsg=document.getElementById('timeTodayMsg');
+  var origBtnNodes=bBtn?Array.prototype.map.call(bBtn.childNodes,function(n){return n.cloneNode(true);}):[];
+  function restoreBtn(){
+    if(!bBtn)return;
+    bBtn.disabled=false;
+    bBtn.textContent='';
+    origBtnNodes.forEach(function(n){bBtn.appendChild(n.cloneNode(true));});
+  }
+  function getTodayISO(){
+    var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function showErr(msg){
+    if(!bErr)return;
+    if(!msg){bErr.textContent='';bErr.classList.remove('show');return;}
+    bErr.textContent=msg;
+    bErr.classList.add('show');
+  }
+  function syncTimeSlots(){
+    if(!bd||!bTime)return true;
+    var todayIso=getTodayISO();
+    bd.min=todayIso;
+    var isToday=(bd.value===todayIso);
+    var now=new Date();
+    var minAllowed=now.getHours()*60+now.getMinutes()+30;
+    var opts=bTime.querySelectorAll('option');
+    var firstAvail=null;
+    opts.forEach(function(opt){
+      if(!isToday){
+        opt.disabled=false;
+        if(!firstAvail)firstAvail=opt;
+      }else{
+        var parts=opt.value.split(':');
+        var optMin=parseInt(parts[0],10)*60+parseInt(parts[1],10);
+        opt.disabled=(optMin<minAllowed);
+        if(!opt.disabled&&!firstAvail)firstAvail=opt;
+      }
+    });
+    if(isToday&&!firstAvail){
+      bTime.disabled=true;
+      if(tMsg){
+        tMsg.textContent='';
+        tMsg.appendChild(document.createTextNode('Per oggi chiamaci o scrivici su WhatsApp: '));
+        var aTel=document.createElement('a');aTel.href='tel:+393793969666';aTel.textContent='Chiama';
+        var aWa=document.createElement('a');aWa.href='https://wa.me/393793969666';aWa.target='_blank';aWa.rel='noopener';aWa.textContent='WhatsApp';
+        tMsg.appendChild(aTel);
+        tMsg.appendChild(document.createTextNode(' · '));
+        tMsg.appendChild(aWa);
+        tMsg.classList.add('show');
+      }
+      return false;
+    }
+    bTime.disabled=false;
+    if(tMsg){tMsg.textContent='';tMsg.classList.remove('show');}
+    var selOpt=bTime.options[bTime.selectedIndex];
+    if(!selOpt||selOpt.disabled){if(firstAvail)bTime.value=firstAvail.value;}
+    return true;
+  }
+  if(bd){
+    bd.value=getTodayISO();
+    syncTimeSlots();
+    bd.addEventListener('change',function(){syncTimeSlots();showErr('');});
+    bd.addEventListener('input',function(){syncTimeSlots();showErr('');});
+  }
+  if(bPriv){bPriv.addEventListener('change',function(){if(bPriv.checked)showErr('');});}
+  if(bf){
+    bf.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(bf.website&&bf.website.value)return;
+      showErr('');
+      bOk.classList.remove('show','warn');
+      bOk.textContent='';
+      if(!syncTimeSlots()){
+        showErr('Per oggi chiamaci o scrivici su WhatsApp.');
+        return;
+      }
+      var name=bf.name.value.trim(),phone=bf.phone.value.trim(),date=bf.date.value,time=bf.time.value,covers=parseInt(bf.covers.value,10)||2,room=bf.room.value,note=bf.note.value.trim();
+      if(!name||!phone||!date){
+        showErr('Inserisci Nome e Cognome, Telefono e Data per prenotare.');
+        return;
+      }
+      if(!bPriv||!bPriv.checked){
+        showErr('Conferma di aver letto l\'informativa privacy per inviare la prenotazione.');
+        return;
+      }
+      var dIt=date.split('-').reverse().join('/');
+      var waLines=['Buongiorno Alicetta Trattoria! Prenotazione tavolo:','• Nome: '+name,'• Data: '+dIt+' alle '+time,'• Persone: '+covers,'• Telefono: '+phone];
+      if(room&&room!=='Indifferente')waLines.push('• Preferenza: '+room);
+      if(note)waLines.push('• Note: '+note);
+      var waUrl='https://wa.me/393793969666?text='+encodeURIComponent(waLines.join('\n'));
+      bBtn.disabled=true;bBtn.textContent='Invio in corso...';
+      var errCode='RETE';
+      try{
+        var ctrl=new AbortController();
+        var to=setTimeout(function(){ctrl.abort();},8000);
+        var resp=await fetch(BOOKING_ENDPOINT,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name:name,phone:phone,date:date,time:time,covers:covers,room:room,note:note}),
+          signal:ctrl.signal
+        });
+        clearTimeout(to);
+        var data=await resp.json().catch(function(){return {};});
+        errCode='HTTP '+resp.status+((data&&(data.error||data.code))?' '+String(data.error||data.code).slice(0,60):'');
+        if(resp.ok&&data&&data.ok){
+          var st=document.createElement('strong');
+          st.textContent='Prenotazione ricevuta!';
+          bOk.appendChild(st);
+          bOk.appendChild(document.createTextNode(' (Rif. '+String(data.id||'WEB')+')'));
+          bOk.appendChild(document.createElement('br'));
+          bOk.appendChild(document.createTextNode(name+' · '+dIt+' ore '+time+' · '+covers+' pers.'));
+          bOk.appendChild(document.createElement('br'));
+          bOk.appendChild(document.createTextNode('Ti aspettiamo sul lungomare di Fossacesia Marina.'));
+          var row=document.createElement('div');
+          row.className='cta-row';
+          var waLink=document.createElement('a');
+          waLink.className='btn wa';
+          waLink.href=waUrl;
+          waLink.target='_blank';
+          waLink.rel='noopener';
+          waLink.textContent='Invia anche su WhatsApp';
+          row.appendChild(waLink);
+          bOk.appendChild(row);
+          bOk.classList.add('show');
+          bf.reset();
+          if(bd){bd.value=getTodayISO();}
+          syncTimeSlots();
+          restoreBtn();
+          return;
+        }
+      }catch(err){if(err&&err.name==='AbortError')errCode='TIMEOUT';}
+      restoreBtn();
+      bOk.classList.add('warn');
+      var stWarn=document.createElement('strong');
+      stWarn.textContent='Non siamo riusciti a inviare la richiesta online';
+      bOk.appendChild(stWarn);
+      bOk.appendChild(document.createElement('br'));
+      bOk.appendChild(document.createTextNode('Puoi inviarla subito con un tocco: il messaggio è già compilato con i tuoi dati.'));
+      var codeLine=document.createElement('div');
+      codeLine.style.cssText='font-size:.75rem;opacity:.7;margin-top:6px';
+      codeLine.textContent='Codice: '+errCode;
+      bOk.appendChild(codeLine);
+      var rowWarn=document.createElement('div');
+      rowWarn.className='cta-row';
+      var waBtn=document.createElement('a');
+      waBtn.className='btn wa-big';
+      waBtn.href=waUrl;
+      waBtn.target='_blank';
+      waBtn.rel='noopener';
+      waBtn.textContent='Invia su WhatsApp';
+      rowWarn.appendChild(waBtn);
+      bOk.appendChild(rowWarn);
+      bOk.classList.add('show');
+    });
+  }
+
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7b38d5e2909642c4a274b5dd52d7e058"}'></script>
+</body>
+</html>
