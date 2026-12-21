@@ -54,6 +54,11 @@
     }
   }
 
+  function itData(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : v;
+  }
+
   function scriviCache(data) {
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: data }));
@@ -77,7 +82,7 @@
     if (scad) {
       var s = document.createElement('span');
       s.className = 'novita-scad';
-      s.textContent = 'Fino al ' + scad;
+      s.textContent = 'Fino al ' + itData(scad);
       box.appendChild(s);
     }
     return box;
@@ -112,7 +117,7 @@
     var data = testo(p && p.data);
     if (data) {
       var time = document.createElement('time');
-      time.textContent = data;
+      time.textContent = itData(data);
       if (/^\d{4}-\d{2}-\d{2}$/.test(data)) time.dateTime = data;
       body.appendChild(time);
     }
