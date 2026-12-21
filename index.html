@@ -260,6 +260,7 @@ footer a{color:var(--cyan);text-decoration:underline}
 .xmas-img img{display:block;width:100%;height:auto}
 .xmas .cta-row{justify-content:center}
 </style>
+<link rel="stylesheet" href="novita.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -380,6 +381,20 @@ footer a{color:var(--cyan);text-decoration:underline}
 </div>
 <img src="img/pane-fette.webp" alt="Fette di pane fatto in casa in una ciotola corallo con il marchio Alicetta" width="506" height="900" loading="lazy">
 </div></section>
+
+<div class="novita-strip" id="novitaAvvisi" aria-label="Avvisi del locale" aria-live="polite" hidden>
+  <div class="wrap">
+    <span class="novita-strip-label">Avvisi</span>
+    <div class="novita-avvisi" id="novitaAvvisiLista"></div>
+  </div>
+</div>
+
+<section id="novita" class="novita" aria-labelledby="novitaTitolo" hidden>
+  <div class="wrap">
+    <h2 id="novitaTitolo">Novità</h2>
+    <div class="novita-grid" id="novitaPost"></div>
+  </div>
+</section>
 
 <section id="prenota" class="alt"><div class="wrap">
 <h2>Prenota un Tavolo</h2>
@@ -802,5 +817,6 @@ footer a{color:var(--cyan);text-decoration:underline}
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7b38d5e2909642c4a274b5dd52d7e058"}'></script>
+<script src="novita.js" defer></script>
 </body>
 </html>

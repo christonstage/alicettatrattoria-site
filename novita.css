@@ -1,0 +1,127 @@
+/* Stili del riquadro “Novità”. Solo classi nuove, nessuna regola globale. */
+.novita-strip {
+  background: var(--fucsia-d, #a51d5b);
+  color: #fff;
+  border-bottom: 3px solid var(--ink, #1d2433);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.novita-strip .wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 16px;
+}
+.novita-strip[hidden] {
+  display: none !important;
+}
+.novita-strip-label {
+  flex: none;
+  margin-top: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--cyan, #8be9f7);
+  border-radius: 6px;
+  background: var(--ink, #1d2433);
+  color: var(--cyan, #8be9f7);
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.novita-avvisi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  min-width: 0;
+}
+.novita-avviso {
+  min-width: 0;
+}
+.novita-avviso strong {
+  margin-right: .35em;
+  color: #fff;
+  font-weight: 800;
+}
+.novita-avviso span {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.novita-avviso .novita-scad {
+  display: block;
+  color: #ffe1ec;
+  font-size: 12px;
+}
+.novita {
+  padding: 36px 0;
+  background: var(--cream, #fbf6ee);
+}
+.novita[hidden] {
+  display: none !important;
+}
+.novita-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.novita-post {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 3px solid var(--ink, #1d2433);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--coral, #f26b5e);
+}
+.novita-post img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 2px solid var(--ink, #1d2433);
+  background: var(--sand, #eadfce);
+}
+.novita-post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+.novita-post h3 {
+  margin: 0;
+  color: var(--navy, #16243d);
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: 17px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.novita-post p {
+  margin: 0;
+  color: #3b4654;
+  font-size: 14.5px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.novita-post time {
+  color: var(--fucsia-d, #a51d5b);
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .novita-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .novita-strip .wrap {
+    padding: 8px 12px;
+  }
+  .novita-avvisi {
+    gap: 4px 10px;
+  }
+  .novita {
+    padding: 28px 0;
+  }
+}
