@@ -125,3 +125,52 @@
     padding: 28px 0;
   }
 }
+
+/* Avviso nella testata: sopra «Trattoria contemporanea punk», fucsia, grande come «TRATTORIA» del logo */
+.hero .novita-strip {
+  background: transparent;
+  border: 0;
+  margin: 0 auto 14px;
+  max-width: 560px;
+  text-align: center;
+  color: var(--fucsia, #FF2A85);
+}
+.hero .novita-strip .wrap {
+  display: block;
+  padding: 0;
+}
+.hero .novita-strip-label {
+  display: none;
+}
+.hero .novita-avvisi {
+  display: block;
+}
+.hero .novita-avviso {
+  margin: 0 0 8px;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: clamp(20px, 5.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--fucsia, #FF2A85);
+}
+.hero .novita-avviso strong,
+.hero .novita-avviso span {
+  display: block;
+  margin: 0;
+  color: var(--fucsia, #FF2A85);
+}
+.hero .novita-avviso span {
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: none;
+  color: #fff;
+}
+.hero .novita-avviso .novita-scad {
+  display: block;
+  font-size: .5em;
+  letter-spacing: .03em;
+  color: var(--sky, #7CC5DC);
+}
