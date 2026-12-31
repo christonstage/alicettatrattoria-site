@@ -661,6 +661,16 @@ footer a{color:var(--cyan);text-decoration:underline}
     bErr.textContent=msg;
     bErr.classList.add('show');
   }
+  /* Giorni e fasce prenotabili, come sul Profilo Google (31/12/2026). 0=dom ... 6=sab, minuti dalla mezzanotte: [dalle, alle]. Giorno vuoto = niente prenotazioni online.
+     Per una sola data (festa, apertura o chiusura straordinaria) scrivere in SPECIALI, es. '2027-02-14':[[720,900],[1170,1320]] oppure '2027-08-16':[] */
+  var PRANZO=[720,900],CENA=[1200,1320];
+  var FASCE={0:[PRANZO],1:[],2:[PRANZO],3:[PRANZO],4:[PRANZO],5:[PRANZO],6:[PRANZO,CENA]};
+  var SPECIALI={};
+  function fasceDel(iso){
+    if(Object.prototype.hasOwnProperty.call(SPECIALI,iso))return SPECIALI[iso];
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');
+    return m?FASCE[new Date(+m[1],+m[2]-1,+m[3]).getDay()]:[PRANZO,CENA];
+  }
   function syncTimeSlots(){
     if(!bd||!bTime)return true;
     var todayIso=getTodayISO();
@@ -670,22 +680,19 @@ footer a{color:var(--cyan);text-decoration:underline}
     var minAllowed=now.getHours()*60+now.getMinutes()+30;
     var opts=bTime.querySelectorAll('option');
     var firstAvail=null;
+    var fasce=fasceDel(bd.value);
     opts.forEach(function(opt){
-      if(!isToday){
-        opt.disabled=false;
-        if(!firstAvail)firstAvail=opt;
-      }else{
-        var parts=opt.value.split(':');
-        var optMin=parseInt(parts[0],10)*60+parseInt(parts[1],10);
-        opt.disabled=(optMin<minAllowed);
-        if(!opt.disabled&&!firstAvail)firstAvail=opt;
-      }
+      var parts=opt.value.split(':');
+      var optMin=parseInt(parts[0],10)*60+parseInt(parts[1],10);
+      var aperto=fasce.some(function(f){return optMin>=f[0]&&optMin<=f[1];});
+      opt.disabled=!aperto||(isToday&&optMin<minAllowed);
+      if(!opt.disabled&&!firstAvail)firstAvail=opt;
     });
-    if(isToday&&!firstAvail){
+    if(!firstAvail){
       bTime.disabled=true;
       if(tMsg){
         tMsg.textContent='';
-        tMsg.appendChild(document.createTextNode('Per oggi chiamaci o scrivici su WhatsApp: '));
+        tMsg.appendChild(document.createTextNode(isToday?'Per oggi chiamaci o scrivici su WhatsApp: ':'Per questa data non prendiamo prenotazioni online. Scegli un altro giorno oppure: '));
         var aTel=document.createElement('a');aTel.href='tel:+393793969666';aTel.textContent='Chiama';
         var aWa=document.createElement('a');aWa.href='https://wa.me/393793969666';aWa.target='_blank';aWa.rel='noopener';aWa.textContent='WhatsApp';
         tMsg.appendChild(aTel);
@@ -716,7 +723,7 @@ footer a{color:var(--cyan);text-decoration:underline}
       bOk.classList.remove('show','warn');
       bOk.textContent='';
       if(!syncTimeSlots()){
-        showErr('Per oggi chiamaci o scrivici su WhatsApp.');
+        showErr('Per questa data chiamaci o scrivici su WhatsApp.');
         return;
       }
       var name=bf.name.value.trim(),phone=bf.phone.value.trim(),date=bf.date.value,time=bf.time.value,covers=parseInt(bf.covers.value,10)||2,room=bf.room.value,note=bf.note.value.trim();
